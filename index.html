@@ -219,11 +219,44 @@
       }
     });
 
-    function showUser(user) {
-      authForms.hidden = true;
-      userInfo.hidden = false;
-      userEmail.textContent = user.email || '';
+    async function showUser(user) {
+  authForms.hidden = true;
+  userInfo.hidden = false;
+
+  userEmail.textContent = user.email || '';
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('username')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    message.textContent = 'Profile लोड नहीं हुआ: ' + error.message;
+    return;
+  }
+
+  let username = data?.username;
+
+  if (!username) {
+    username = prompt('अपना Username बनाएँ:');
+
+    if (username && username.trim()) {
+      const { error: saveError } = await supabaseClient
+        .from('profiles')
+        .update({ username: username.trim() })
+        .eq('user_id', user.id);
+
+      if (saveError) {
+        message.textContent = 'Username सेव नहीं हुआ: ' + saveError.message;
+        return;
+      }
     }
+  }
+
+  userEmail.textContent =
+    user.email + (username ? ' | Username: ' + username : '');
+}
 
     function showLoggedOut() {
       authForms.hidden = false;
