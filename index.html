@@ -50,6 +50,37 @@
       color: #aaa;
       font-size: 13px;
     }
+    .auth {
+      background: #24183d;
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .auth input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0;
+      border: 1px solid #6845a0;
+      border-radius: 8px;
+      background: #100b20;
+      color: white;
+      font-size: 16px;
+    }
+    .auth button {
+      padding: 12px 18px;
+      margin: 5px;
+      border: 0;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .auth button.secondary { background: #49336d; }
+    #authMessage { color: #ddd; overflow-wrap: anywhere; }
+    #userInfo { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -62,6 +93,26 @@
     <section class="welcome">
       <h2>Welcome to Airtel Fast</h2>
       <p>यहाँ मुफ्त गेम खेलें और मनोरंजन करें।</p>
+    </section>
+
+    <section class="auth">
+      <h2>Account Login / Register</h2>
+
+      <div id="authForms">
+        <input id="email" type="email" placeholder="अपना Email लिखें" autocomplete="email">
+        <input id="password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" autocomplete="current-password">
+
+        <button id="loginBtn">Login</button>
+        <button id="registerBtn" class="secondary">Register</button>
+      </div>
+
+      <div id="userInfo" hidden>
+        <p>आप लॉगिन हैं:</p>
+        <p id="userEmail"></p>
+        <button id="logoutBtn">Logout</button>
+      </div>
+
+      <p id="authMessage" aria-live="polite">Login या Register करें।</p>
     </section>
 
     <h2>Our Free Games</h2>
@@ -92,5 +143,113 @@
   <footer>
     © 2026 Airtel Fast | Free Entertainment Only
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      'https://ftkgzbkgktvfjxoynlcb.supabase.co',
+      'sb_publishable_XvBPtqJ03uPyZdiI6cetJA_4SIOQNRY'
+    );
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const message = document.getElementById('authMessage');
+    const authForms = document.getElementById('authForms');
+    const userInfo = document.getElementById('userInfo');
+    const userEmail = document.getElementById('userEmail');
+
+    document.getElementById('registerBtn').addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || password.length < 6) {
+        message.textContent = 'सही Email और कम से कम 6 अक्षर का पासवर्ड डालें।';
+        return;
+      }
+
+      message.textContent = 'रजिस्ट्रेशन हो रहा है...';
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = 'समस्या: ' + error.message;
+      } else if (data.session) {
+        message.textContent = 'रजिस्ट्रेशन सफल!';
+        showUser(data.session.user);
+      } else {
+        message.textContent = 'रजिस्ट्रेशन सफल! अपना Email खोलें और Verification लिंक पर क्लिक करें।';
+      }
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        message.textContent = 'Email और Password दोनों भरें।';
+        return;
+      }
+
+      message.textContent = 'Login हो रहा है...';
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = 'Login समस्या: ' + error.message;
+      } else {
+        message.textContent = 'Login सफल!';
+        showUser(data.user);
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        message.textContent = 'Logout समस्या: ' + error.message;
+      } else {
+        showLoggedOut();
+        message.textContent = 'आप Logout हो गए हैं।';
+      }
+    });
+
+    function showUser(user) {
+      authForms.hidden = true;
+      userInfo.hidden = false;
+      userEmail.textContent = user.email || '';
+    }
+
+    function showLoggedOut() {
+      authForms.hidden = false;
+      userInfo.hidden = true;
+      userEmail.textContent = '';
+    }
+
+    async function checkLogin() {
+      const { data } = await supabaseClient.auth.getSession();
+
+      if (data.session) {
+        showUser(data.session.user);
+      } else {
+        showLoggedOut();
+      }
+    }
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (session) {
+        showUser(session.user);
+      } else {
+        showLoggedOut();
+      }
+    });
+
+    checkLogin();
+  </script>
 </body>
 </html>
