@@ -2,435 +2,535 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Airtel Fast - Free Gaming</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airtel Fast - Free Gaming</title>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #100b20;
-      color: white;
-    }
-
-    header {
-      background: #241344;
-      padding: 22px 15px;
-      text-align: center;
-      border-bottom: 2px solid #8b5cf6;
-    }
-
-    header h1 { margin: 0; color: #ff4545; }
-    header p { margin-bottom: 0; color: #ddd; }
-
-    main {
-      padding: 20px;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .welcome, .auth, .dashboard {
-      background: #24183d;
-      padding: 20px;
-      border-radius: 14px;
-      margin-top: 20px;
-    }
-
-    .welcome { text-align: center; }
-
-    .games {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    .game {
-      background: #291b45;
-      padding: 22px 10px;
-      text-align: center;
-      border-radius: 12px;
-      border: 1px solid #6845a0;
-    }
-
-    .game span { font-size: 32px; }
-    .game h3 { margin-bottom: 5px; }
-    .game p { color: #ccc; font-size: 13px; }
-
-    .auth { text-align: center; }
-
-    input {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin: 12px 0;
-      border: 1px solid #6845a0;
-      border-radius: 8px;
-      background: #100b20;
-      color: white;
-      font-size: 16px;
-    }
-
-    button {
-      padding: 12px 18px;
-      margin: 5px;
-      border: 0;
-      border-radius: 8px;
-      background: #8b5cf6;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    button.secondary { background: #49336d; }
-    button.danger { background: #b83250; }
-
-    .dashboard h2 { color: #c4a5fd; }
-
-    .dash-card {
-      background: #100b20;
-      padding: 15px;
-      border: 1px solid #6845a0;
-      border-radius: 10px;
-      margin: 12px 0;
-    }
-
-    .dash-card p {
-      overflow-wrap: anywhere;
-      color: #ddd;
-    }
-
-    .dash-card a {
-      color: #c4a5fd;
-      text-decoration: none;
-    }
-
-    #authMessage {
-      color: #ddd;
-      overflow-wrap: anywhere;
-    }
-
-    #userInfo { overflow-wrap: anywhere; }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #aaa;
-      font-size: 13px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#100b20;color:white}
+header{background:#241344;padding:22px 15px;text-align:center;border-bottom:2px solid #8b5cf6}
+header h1{margin:0;color:#ff4545}
+header p{margin-bottom:0;color:#ddd}
+main{padding:18px;max-width:650px;margin:auto}
+.welcome,.auth,.dashboard,.game-panel{background:#24183d;padding:18px;border-radius:14px;margin-top:18px}
+.welcome{text-align:center}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.game{background:#291b45;padding:18px 8px;text-align:center;border-radius:12px;border:1px solid #6845a0;cursor:pointer}
+.game span{font-size:32px}
+.game h3{margin-bottom:5px}
+.game p{color:#ccc;font-size:13px}
+input{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #6845a0;border-radius:8px;background:#100b20;color:white;font-size:16px}
+button{padding:12px 16px;margin:5px;border:0;border-radius:8px;background:#8b5cf6;color:white;font-size:15px;cursor:pointer}
+button.secondary{background:#49336d}
+button.danger{background:#b83250}
+.dash-card{background:#100b20;padding:14px;border:1px solid #6845a0;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.game-panel{text-align:center}
+.game-panel[hidden]{display:none}
+#authMessage{color:#ddd;overflow-wrap:anywhere}
+#userInfo[hidden],#authForms[hidden]{display:none}
+#puzzleBoard{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:15px auto}
+.puzzle-tile{height:75px;font-size:24px;margin:0;padding:0}
+.puzzle-empty{background:#100b20;border:1px dashed #6845a0}
+#memoryBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:15px auto}
+.memory-card{height:65px;font-size:25px;margin:0;padding:0;background:#49336d}
+#targetArea{height:260px;background:#100b20;border:1px solid #6845a0;border-radius:10px;position:relative;overflow:hidden;margin-top:12px}
+#targetButton{position:absolute;border-radius:50%;width:55px;height:55px;padding:0;margin:0;background:#ef4444;font-size:25px}
+#snakeCanvas{background:#100b20;border:1px solid #6845a0;max-width:100%;margin-top:10px}
+footer{text-align:center;padding:25px;color:#aaa;font-size:13px}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>AIRTEL FAST</h1>
-    <p>Play Free Games & Enjoy</p>
-  </header>
-
-  <main>
-
-    <section class="welcome">
-      <h2>Welcome to Airtel Fast</h2>
-      <p>यहाँ मुफ्त गेम खेलें और मनोरंजन करें।</p>
-    </section>
-
-    <section class="auth">
-      <h2>Account Login / Register</h2>
-
-      <div id="authForms">
-        <input id="email" type="email"
-          placeholder="अपना Email लिखें" autocomplete="email">
-
-        <input id="password" type="password"
-          placeholder="पासवर्ड (कम से कम 6 अक्षर)"
-          autocomplete="current-password">
-
-        <button id="loginBtn">Login</button>
-        <button id="registerBtn" class="secondary">Register</button>
-      </div>
-
-      <div id="userInfo" hidden>
-
-        <section class="dashboard">
-          <h2>👤 My Dashboard</h2>
-
-          <div class="dash-card">
-            <h3>Welcome!</h3>
-            <p id="dashboardUsername">Username: लोड हो रहा है...</p>
-            <p id="dashboardEmail"></p>
-          </div>
-
-          <div class="dash-card">
-            <h3>🎮 My Games</h3>
-            <p><a href="#games">मेरे गेम देखें</a></p>
-            <p>आपके गेम जल्द उपलब्ध होंगे।</p>
-          </div>
-
-          <div class="dash-card">
-            <h3>👤 Profile Details</h3>
-            <input id="newUsername"
-              type="text" placeholder="अपना Username लिखें">
-
-            <button id="saveUsernameBtn">Save Username</button>
-          </div>
-
-          <div class="dash-card">
-            <h3>⚙️ Account Settings</h3>
-            <input id="newPassword" type="password"
-              placeholder="नया Password (कम से कम 6 अक्षर)">
-
-            <button id="changePasswordBtn">Change Password</button>
-          </div>
-
-          <button id="logoutBtn" class="danger">Logout</button>
-        </section>
-
-      </div>
-
-      <p id="authMessage" aria-live="polite">
-        Login या Register करें।
-      </p>
-    </section>
-
-    <h2 id="games">Our Free Games</h2>
-
-    <section class="games">
-      <div class="game">
-        <span>🧩</span>
-        <h3>Puzzle Game</h3>
-        <p>Coming Soon</p>
-      </div>
-
-      <div class="game">
-        <span>🐍</span>
-        <h3>Snake Game</h3>
-        <p>Coming Soon</p>
-      </div>
-
-      <div class="game">
-        <span>🎯</span>
-        <h3>Target Game</h3>
-        <p>Coming Soon</p>
-      </div>
-
-      <div class="game">
-        <span>🧠</span>
-        <h3>Memory Game</h3>
-        <p>Coming Soon</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    © 2026 Airtel Fast | Free Entertainment Only
-    <p>Independent project; not affiliated with Airtel.</p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script>
-    const supabaseClient = window.supabase.createClient(
-      'https://ftkgzbkgktvfjxoynlcb.supabase.co',
-      'sb_publishable_XvBPtqJ03uPyZdiI6cetJA_4SIOQNRY'
-    );
-
-    const emailInput = document.getElementById('email');
-    const passwordInput = document.getElementById('password');
-    const message = document.getElementById('authMessage');
-    const authForms = document.getElementById('authForms');
-    const userInfo = document.getElementById('userInfo');
-
-    let currentUser = null;
-    let currentUsername = '';
-
-    document.getElementById('registerBtn').addEventListener('click', async () => {
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-
-      if (!email || password.length < 6) {
-        message.textContent = 'सही Email और कम से कम 6 अक्षर का Password डालें।';
-        return;
-      }
-
-      message.textContent = 'Registration हो रहा है...';
-
-      const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password
-      });
-
-      if (error) {
-        message.textContent = 'समस्या: ' + error.message;
-      } else if (data.session) {
-        message.textContent = 'Registration सफल!';
-        await showUser(data.session.user);
-      } else {
-        message.textContent =
-          'Registration सफल! अपना Email खोलें और Verification लिंक पर क्लिक करें।';
-      }
-    });
-
-    document.getElementById('loginBtn').addEventListener('click', async () => {
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-
-      if (!email || !password) {
-        message.textContent = 'Email और Password दोनों भरें।';
-        return;
-      }
-
-      message.textContent = 'Login हो रहा है...';
-
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) {
-        message.textContent = 'Login समस्या: ' + error.message;
-      } else {
-        message.textContent = 'Login सफल!';
-        await showUser(data.user);
-      }
-    });
-
-    async function showUser(user) {
-      currentUser = user;
-      authForms.hidden = true;
-      userInfo.hidden = false;
-
-      document.getElementById('dashboardEmail').textContent =
-        'Email: ' + (user.email || '');
-
-      message.textContent = 'Dashboard तैयार हो रहा है...';
-
-      const { data, error } = await supabaseClient
-        .from('profiles')
-        .select('username')
-        .eq('user_id', user.id)
-        .maybeSingle();
-
-      if (error) {
-        message.textContent = 'Profile लोड नहीं हुआ: ' + error.message;
-        return;
-      }
-
-      currentUsername = data?.username || '';
-
-      document.getElementById('dashboardUsername').textContent =
-        'Username: ' + (currentUsername || 'अभी सेट नहीं है');
-
-      document.getElementById('newUsername').value = currentUsername;
-
-      message.textContent = 'आपका Dashboard तैयार है।';
-    }
-
-    document.getElementById('saveUsernameBtn').addEventListener('click', async () => {
-      if (!currentUser) return;
-
-      const username = document.getElementById('newUsername').value.trim();
-
-      if (!username) {
-        message.textContent = 'कृपया Username लिखें।';
-        return;
-      }
-
-      message.textContent = 'Username सेव हो रहा है...';
-
-      const { data, error } = await supabaseClient
-        .from('profiles')
-        .update({ username: username })
-        .eq('user_id', currentUser.id)
-        .select('username')
-        .maybeSingle();
-
-      if (error) {
-        message.textContent = 'Username सेव नहीं हुआ: ' + error.message;
-        return;
-      }
-
-      if (!data) {
-        message.textContent =
-          'Profile रिकॉर्ड नहीं मिला। Database में Profile जाँचनी होगी।';
-        return;
-      }
-
-      currentUsername = data.username;
-
-      document.getElementById('dashboardUsername').textContent =
-        'Username: ' + currentUsername;
-
-      message.textContent = 'Username सफलतापूर्वक सेव हो गया!';
-    });
-
-    document.getElementById('changePasswordBtn').addEventListener('click', async () => {
-      const newPassword = document.getElementById('newPassword').value;
-
-      if (newPassword.length < 6) {
-        message.textContent = 'नया Password कम से कम 6 अक्षर का होना चाहिए।';
-        return;
-      }
-
-      message.textContent = 'Password बदल रहा है...';
-
-      const { error } = await supabaseClient.auth.updateUser({
-        password: newPassword
-      });
-
-      if (error) {
-        message.textContent = 'Password नहीं बदला: ' + error.message;
-      } else {
-        document.getElementById('newPassword').value = '';
-        message.textContent = 'Password सफलतापूर्वक बदल गया!';
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      const { error } = await supabaseClient.auth.signOut();
-
-      if (error) {
-        message.textContent = 'Logout समस्या: ' + error.message;
-      } else {
-        showLoggedOut();
-        message.textContent = 'आप Logout हो गए हैं।';
-      }
-    });
-
-    function showLoggedOut() {
-      currentUser = null;
-      currentUsername = '';
-      authForms.hidden = false;
-      userInfo.hidden = true;
-      document.getElementById('newUsername').value = '';
-      document.getElementById('newPassword').value = '';
-    }
-
-    async function checkLogin() {
-      const { data } = await supabaseClient.auth.getSession();
-
-      if (data.session) {
-        await showUser(data.session.user);
-      } else {
-        showLoggedOut();
-      }
-    }
-
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      if (session) {
-        showUser(session.user);
-      } else {
-        showLoggedOut();
-      }
-    });
-
-    checkLogin();
-  </script>
+<header>
+<h1>AIRTEL FAST</h1>
+<p>Play Free Games & Enjoy</p>
+</header>
+
+<main>
+
+<section class="welcome">
+<h2>Welcome to Airtel Fast</h2>
+<p>मुफ्त गेम खेलें और मनोरंजन करें।</p>
+</section>
+
+<section class="auth">
+<h2>Account Login / Register</h2>
+
+<div id="authForms">
+<input id="email" type="email" placeholder="अपना Email लिखें">
+<input id="password" type="password" placeholder="Password (कम से कम 6 अक्षर)">
+<button id="loginBtn">Login</button>
+<button id="registerBtn" class="secondary">Register</button>
+</div>
+
+<div id="userInfo" hidden>
+<section class="dashboard">
+<h2>👤 My Dashboard</h2>
+
+<div class="dash-card">
+<h3>Welcome!</h3>
+<p id="dashboardUsername">Username: लोड हो रहा है...</p>
+<p id="dashboardEmail"></p>
+</div>
+
+<div class="dash-card">
+<h3>👤 Profile Details</h3>
+<input id="newUsername" type="text" placeholder="अपना Username लिखें">
+<button id="saveUsernameBtn">Save Username</button>
+</div>
+
+<div class="dash-card">
+<h3>⚙️ Account Settings</h3>
+<input id="newPassword" type="password" placeholder="नया Password (कम से कम 6 अक्षर)">
+<button id="changePasswordBtn">Change Password</button>
+</div>
+
+<div class="dash-card">
+<h3>🎮 My Games</h3>
+<p>नीचे दिए गए गेम मुफ्त में खेलें।</p>
+</div>
+
+<button id="logoutBtn" class="danger">Logout</button>
+</section>
+</div>
+
+<p id="authMessage">Login या Register करें।</p>
+</section>
+
+<h2>🎮 Our Free Games</h2>
+
+<section class="games">
+<div class="game" onclick="openGame('puzzle')">
+<span>🧩</span><h3>Number Puzzle</h3><p>Numbers मिलाएँ</p>
+</div>
+<div class="game" onclick="openGame('snake')">
+<span>🐍</span><h3>Snake Game</h3><p>Snake चलाएँ</p>
+</div>
+<div class="game" onclick="openGame('target')">
+<span>🎯</span><h3>Target Game</h3><p>Target पर क्लिक करें</p>
+</div>
+<div class="game" onclick="openGame('memory')">
+<span>🧠</span><h3>Memory Game</h3><p>जोड़ी मिलाएँ</p>
+</div>
+</section>
+
+<section id="puzzlePanel" class="game-panel" hidden>
+<h2>🧩 Number Puzzle</h2>
+<p>1 से 8 तक नंबर सही क्रम में लगाएँ।</p>
+<p id="puzzleStatus">Moves: 0</p>
+<div id="puzzleBoard"></div>
+<button onclick="startPuzzle()">New Game</button>
+<button class="secondary" onclick="closeGames()">Close</button>
+</section>
+
+<section id="snakePanel" class="game-panel" hidden>
+<h2>🐍 Snake Game</h2>
+<p id="snakeScore">Score: 0</p>
+<canvas id="snakeCanvas" width="300" height="300"></canvas>
+<div>
+<button onclick="changeDirection('up')">⬆️</button>
+</div>
+<div>
+<button onclick="changeDirection('left')">⬅️</button>
+<button onclick="changeDirection('down')">⬇️</button>
+<button onclick="changeDirection('right')">➡️</button>
+</div>
+<button onclick="startSnake()">Start / Restart</button>
+<button class="secondary" onclick="closeGames()">Close</button>
+</section>
+
+<section id="targetPanel" class="game-panel" hidden>
+<h2>🎯 Target Game</h2>
+<p id="targetScore">Score: 0</p>
+<p id="targetTime">Time: 15</p>
+<div id="targetArea">
+<button id="targetButton" onclick="hitTarget()" hidden>🎯</button>
+</div>
+<button onclick="startTarget()">Start Game</button>
+<button class="secondary" onclick="closeGames()">Close</button>
+</section>
+
+<section id="memoryPanel" class="game-panel" hidden>
+<h2>🧠 Memory Game</h2>
+<p id="memoryStatus">जोड़ी मिलाएँ!</p>
+<div id="memoryBoard"></div>
+<button onclick="startMemory()">New Game</button>
+<button class="secondary" onclick="closeGames()">Close</button>
+</section>
+
+</main>
+
+<footer>
+© 2026 Airtel Fast | Free Entertainment Only
+<p>Independent project; not affiliated with Airtel.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+'https://ftkgzbkgktvfjxoynlcb.supabase.co',
+'sb_publishable_XvBPtqJ03uPyZdiI6cetJA_4SIOQNRY'
+);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+
+$('registerBtn').onclick = async () => {
+const email = $('email').value.trim();
+const password = $('password').value;
+
+if(!email || password.length < 6){
+$('authMessage').textContent='सही Email और कम से कम 6 अक्षर का Password डालें।';
+return;
+}
+
+$('authMessage').textContent='Registration हो रहा है...';
+
+const {data,error}=await supabaseClient.auth.signUp({email,password});
+
+if(error){
+$('authMessage').textContent='समस्या: '+error.message;
+}else if(data.session){
+await showUser(data.user);
+}else{
+$('authMessage').textContent='Registration सफल! Email Verification करें।';
+}
+};
+
+$('loginBtn').onclick = async () => {
+const email=$('email').value.trim();
+const password=$('password').value;
+
+if(!email || !password){
+$('authMessage').textContent='Email और Password भरें।';
+return;
+}
+
+$('authMessage').textContent='Login हो रहा है...';
+
+const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+if(error){
+$('authMessage').textContent='Login समस्या: '+error.message;
+}else{
+await showUser(data.user);
+}
+};
+
+async function showUser(user){
+currentUser=user;
+$('authForms').hidden=true;
+$('userInfo').hidden=false;
+$('dashboardEmail').textContent='Email: '+(user.email || '');
+$('authMessage').textContent='Dashboard लोड हो रहा है...';
+
+const {data,error}=await supabaseClient
+.from('profiles')
+.select('username')
+.eq('user_id',user.id)
+.maybeSingle();
+
+if(error){
+$('authMessage').textContent='Profile लोड नहीं हुआ: '+error.message;
+return;
+}
+
+const username=data?.username || '';
+$('dashboardUsername').textContent='Username: '+(username || 'अभी सेट नहीं है');
+$('newUsername').value=username;
+$('authMessage').textContent='आपका Dashboard तैयार है।';
+}
+
+$('saveUsernameBtn').onclick=async()=>{
+if(!currentUser)return;
+
+const username=$('newUsername').value.trim();
+
+if(!username){
+$('authMessage').textContent='कृपया Username लिखें।';
+return;
+}
+
+$('authMessage').textContent='Username सेव हो रहा है...';
+
+const {data,error}=await supabaseClient
+.from('profiles')
+.upsert(
+{user_id:currentUser.id,username:username},
+{onConflict:'user_id'}
+)
+.select('username')
+.single();
+
+if(error){
+$('authMessage').textContent='Username सेव नहीं हुआ: '+error.message;
+return;
+}
+
+$('dashboardUsername').textContent='Username: '+data.username;
+$('authMessage').textContent='Username सफलतापूर्वक सेव हो गया!';
+};
+
+$('changePasswordBtn').onclick=async()=>{
+const password=$('newPassword').value;
+
+if(password.length<6){
+$('authMessage').textContent='Password कम से कम 6 अक्षर का होना चाहिए।';
+return;
+}
+
+const {error}=await supabaseClient.auth.updateUser({password});
+
+if(error){
+$('authMessage').textContent='Password नहीं बदला: '+error.message;
+}else{
+$('newPassword').value='';
+$('authMessage').textContent='Password सफलतापूर्वक बदल गया!';
+}
+};
+
+$('logoutBtn').onclick=async()=>{
+const {error}=await supabaseClient.auth.signOut();
+if(error){
+$('authMessage').textContent='Logout समस्या: '+error.message;
+}else{
+showLoggedOut();
+$('authMessage').textContent='आप Logout हो गए हैं।';
+}
+};
+
+function showLoggedOut(){
+currentUser=null;
+$('authForms').hidden=false;
+$('userInfo').hidden=true;
+$('newUsername').value='';
+$('newPassword').value='';
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(session){
+showUser(session.user);
+}else{
+showLoggedOut();
+}
+});
+
+async function checkLogin(){
+const {data}=await supabaseClient.auth.getSession();
+if(data.session)await showUser(data.session.user);
+else showLoggedOut();
+}
+checkLogin();
+
+/* Game navigation */
+let gameTimer=null;
+function openGame(name){
+closeGames();
+$(name+'Panel').hidden=false;
+if(name==='puzzle')startPuzzle();
+if(name==='memory')startMemory();
+}
+function closeGames(){
+['puzzle','snake','target','memory'].forEach(name=>{
+$(name+'Panel').hidden=true;
+});
+if(gameTimer){
+clearInterval(gameTimer);
+gameTimer=null;
+}
+}
+
+/* Number Puzzle */
+let puzzle=[],moves=0;
+function startPuzzle(){
+puzzle=[1,2,3,4,5,6,7,8,0];
+for(let i=0;i<100;i++){
+const empty=puzzle.indexOf(0);
+const choices=[empty-3,empty+3];
+if(empty%3!==0)choices.push(empty-1);
+if(empty%3!==2)choices.push(empty+1);
+const valid=choices.filter(n=>n>=0&&n<9);
+const next=valid[Math.floor(Math.random()*valid.length)];
+[puzzle[empty],puzzle[next]]=[puzzle[next],puzzle[empty]];
+}
+moves=0;
+renderPuzzle();
+}
+function renderPuzzle(){
+$('puzzleStatus').textContent='Moves: '+moves;
+const board=$('puzzleBoard');
+board.innerHTML='';
+puzzle.forEach((num,index)=>{
+const button=document.createElement('button');
+button.className='puzzle-tile'+(num===0?' puzzle-empty':'');
+button.textContent=num||'';
+button.onclick=()=>movePuzzle(index);
+board.appendChild(button);
+});
+if(puzzle.join(',')==='1,2,3,4,5,6,7,8,0'){
+$('puzzleStatus').textContent='🎉 आप जीत गए! Moves: '+moves;
+}
+}
+function movePuzzle(index){
+const empty=puzzle.indexOf(0);
+if(Math.abs(index-empty)===3 ||
+(index-empty===1&&Math.floor(index/3)===Math.floor(empty/3)) ||
+(empty-index===1&&Math.floor(index/3)===Math.floor(empty/3))){
+[puzzle[index],puzzle[empty]]=[puzzle[empty],puzzle[index]];
+moves++;
+renderPuzzle();
+}
+}
+
+/* Target Game */
+let targetPoints=0,targetSeconds=15;
+function startTarget(){
+if(gameTimer)clearInterval(gameTimer);
+targetPoints=0;
+targetSeconds=15;
+$('targetScore').textContent='Score: 0';
+$('targetTime').textContent='Time: 15';
+$('targetButton').hidden=false;
+moveTarget();
+gameTimer=setInterval(()=>{
+targetSeconds--;
+$('targetTime').textContent='Time: '+targetSeconds;
+if(targetSeconds<=0){
+clearInterval(gameTimer);
+gameTimer=null;
+$('targetButton').hidden=true;
+$('targetTime').textContent='समय समाप्त! आपका Score: '+targetPoints;
+}
+},1000);
+}
+function moveTarget(){
+const area=$('targetArea');
+const button=$('targetButton');
+const maxX=area.clientWidth-55;
+const maxY=area.clientHeight-55;
+button.style.left=Math.floor(Math.random()*Math.max(1,maxX))+'px';
+button.style.top=Math.floor(Math.random()*Math.max(1,maxY))+'px';
+}
+function hitTarget(){
+if(targetSeconds<=0)return;
+targetPoints++;
+$('targetScore').textContent='Score: '+targetPoints;
+moveTarget();
+}
+
+/* Memory Game */
+const symbols=['🍎','🍌','🍇','🍒','🍉','🥝','🍍','🍓'];
+let memoryFirst=null,memoryLock=false,memoryMatched=0;
+function startMemory(){
+const cards=[...symbols,...symbols].sort(()=>Math.random()-.5);
+memoryFirst=null;
+memoryLock=false;
+memoryMatched=0;
+$('memoryStatus').textContent='जोड़ी मिलाएँ!';
+const board=$('memoryBoard');
+board.innerHTML='';
+cards.forEach((symbol,index)=>{
+const button=document.createElement('button');
+button.className='memory-card';
+button.textContent='?';
+button.dataset.symbol=symbol;
+button.onclick=()=>flipMemory(button);
+board.appendChild(button);
+});
+}
+function flipMemory(button){
+if(memoryLock||button.textContent!=='?')return;
+button.textContent=button.dataset.symbol;
+if(!memoryFirst){
+memoryFirst=button;
+return;
+}
+if(memoryFirst.dataset.symbol===button.dataset.symbol){
+memoryMatched++;
+memoryFirst.disabled=true;
+button.disabled=true;
+memoryFirst=null;
+if(memoryMatched===8){
+$('memoryStatus').textContent='🎉 आप जीत गए!';
+}
+}else{
+memoryLock=true;
+const first=memoryFirst;
+setTimeout(()=>{
+first.textContent='?';
+button.textContent='?';
+memoryFirst=null;
+memoryLock=false;
+},700);
+}
+}
+
+/* Snake Game */
+const canvas=$('snakeCanvas');
+const ctx=canvas.getContext('2d');
+let snake=[],food={},dx=20,dy=0,snakeRunning=false,snakePoints=0;
+
+function startSnake(){
+if(gameTimer)clearInterval(gameTimer);
+snake=[{x:140,y:140},{x:120,y:140},{x:100,y:140}];
+dx=20;dy=0;snakePoints=0;
+snakeRunning=true;
+$('snakeScore').textContent='Score: 0';
+placeFood();
+drawSnake();
+gameTimer=setInterval(updateSnake,150);
+}
+function placeFood(){
+food={
+x:Math.floor(Math.random()*15)*20,
+y:Math.floor(Math.random()*15)*20
+};
+}
+function drawSnake(){
+ctx.fillStyle='#100b20';
+ctx.fillRect(0,0,300,300);
+ctx.fillStyle='#22c55e';
+snake.forEach(part=>ctx.fillRect(part.x,part.y,18,18));
+ctx.fillStyle='#ef4444';
+ctx.fillRect(food.x,food.y,18,18);
+}
+function updateSnake(){
+if(!snakeRunning)return;
+const head={x:snake[0].x+dx,y:snake[0].y+dy};
+if(head.x<0||head.y<0||head.x>=300||head.y>=300||
+snake.some(part=>part.x===head.x&&part.y===head.y)){
+snakeRunning=false;
+clearInterval(gameTimer);
+gameTimer=null;
+$('snakeScore').textContent='Game Over! Score: '+snakePoints;
+return;
+}
+snake.unshift(head);
+if(head.x===food.x&&head.y===food.y){
+snakePoints++;
+$('snakeScore').textContent='Score: '+snakePoints;
+placeFood();
+}else{
+snake.pop();
+}
+drawSnake();
+}
+function changeDirection(direction){
+if(direction==='up'&&dy===0){dx=0;dy=-20;}
+if(direction==='down'&&dy===0){dx=0;dy=20;}
+if(direction==='left'&&dx===0){dx=-20;dy=0;}
+if(direction==='right'&&dx===0){dx=20;dy=0;}
+}
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowUp')changeDirection('up');
+if(e.key==='ArrowDown')changeDirection('down');
+if(e.key==='ArrowLeft')changeDirection('left');
+if(e.key==='ArrowRight')changeDirection('right');
+});
+</script>
 
 </body>
-  </html>
-  
+</html>
