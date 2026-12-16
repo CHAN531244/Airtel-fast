@@ -286,5 +286,226 @@ function memoryGame(){
   <p>For questions, feedback or support, contact us by email:</p>
   <p><a href="mailto:krsachin725@gmail.com" style="color:#c4a5ff;">krsachin725@gmail.com</a></p>
 </section>
+ 
+<!-- WINGO FREE GAME -->
+<style>
+#wingoGame{background:linear-gradient(145deg,#170d30,#302052);color:white;padding:20px;border-radius:18px;margin:25px 0;font-family:Arial,sans-serif}
+#wingoGame *{box-sizing:border-box}
+#wingoGame h2{text-align:center;color:#d8b4fe}
+#wingoGame .wg-panel{background:#ffffff12;padding:15px;border-radius:13px;margin:12px 0;text-align:center}
+#wingoGame .wg-timer{font-size:48px;font-weight:bold;color:#facc15}
+#wingoGame button,#wingoGame select{border:0;border-radius:10px;padding:11px;margin:4px;font-weight:bold;cursor:pointer}
+#wingoGame button:disabled{opacity:.4}
+#wingoGame .wg-red{background:#ef4444;color:white}
+#wingoGame .wg-green{background:#16a34a;color:white}
+#wingoGame .wg-violet{background:#9333ea;color:white}
+#wingoGame .wg-number{background:#eee;color:#24123d;min-width:42px;font-size:17px}
+#wingoGame .wg-main{background:#c084fc;color:#1e1035}
+#wingoGame .wg-result{font-size:38px;font-weight:bold;transition:transform .3s}
+#wingoGame .wg-muted{color:#d1c5e8;font-size:13px}
+#wingoGame .wg-history{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#wingoGame .wg-history span{padding:9px;border-radius:9px;background:#ffffff20;min-width:40px;text-align:center}
+#wingoGame .wg-stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+#wingoGame .wg-stats strong{display:block;font-size:22px;color:#facc15}
+#wingoGame button:focus-visible{outline:2px solid white}
+</style>
+
+<section id="wingoGame">
+  <h2>🎮 WINGO FREE</h2>
+  <p style="text-align:center">Play for fun • Free points only</p>
+
+  <div class="wg-stats wg-panel">
+    <div>My Points<strong id="wgPoints">0</strong></div>
+    <div>Rounds Played<strong id="wgRounds">0</strong></div>
+    <div>Daily Challenge<strong id="wgDaily">0/5</strong></div>
+  </div>
+
+  <div class="wg-panel">
+    <div class="wg-muted">NEXT RESULT IN</div>
+    <div class="wg-timer" id="wgTimer">30</div>
+    <div id="wgStatus">Press Start to play</div>
+
+    <select id="wgDuration">
+      <option value="30">30 Second Round</option>
+      <option value="60">60 Second Round</option>
+      <option value="180">3 Minute Round</option>
+      <option value="300">5 Minute Round</option>
+      <option value="600">10 Minute Round</option>
+    </select>
+    <br>
+    <button class="wg-main" id="wgStart">Start Game</button>
+    <button id="wgSound">🔊 Sound ON</button>
+  </div>
+
+  <div class="wg-panel">
+    <h3>Choose Your Colour</h3>
+    <button class="wg-red" data-color="Red">RED</button>
+    <button class="wg-green" data-color="Green">GREEN</button>
+    <button class="wg-violet" data-color="Violet">VIOLET</button>
+    <p id="wgColorPick" class="wg-muted">No colour selected</p>
+  </div>
+
+  <div class="wg-panel">
+    <h3>Choose Your Number</h3>
+    <div id="wgNumbers">
+      <button class="wg-number" data-number="0">0</button>
+      <button class="wg-number" data-number="1">1</button>
+      <button class="wg-number" data-number="2">2</button>
+      <button class="wg-number" data-number="3">3</button>
+      <button class="wg-number" data-number="4">4</button>
+      <button class="wg-number" data-number="5">5</button>
+      <button class="wg-number" data-number="6">6</button>
+      <button class="wg-number" data-number="7">7</button>
+      <button class="wg-number" data-number="8">8</button>
+      <button class="wg-number" data-number="9">9</button>
+    </div>
+    <p id="wgNumberPick" class="wg-muted">No number selected</p>
+  </div>
+
+  <div class="wg-panel">
+    <h3>Latest Result</h3>
+    <div class="wg-result" id="wgResult">--</div>
+    <div id="wgResultText">Waiting for first round</div>
+  </div>
+
+  <div class="wg-panel">
+    <h3>🏆 Daily Challenge</h3>
+    <p id="wgChallenge">Play 5 rounds today to complete your challenge.</p>
+    <div class="wg-muted">Complete the challenge to earn a free badge.</div>
+    <div id="wgBadge"></div>
+  </div>
+
+  <div class="wg-panel">
+    <h3>Recent Results</h3>
+    <div class="wg-history" id="wgHistory">No results yet</div>
+  </div>
+
+  <p class="wg-muted" style="text-align:center">
+    Free entertainment only. Points have no cash value.
+    No deposits, betting or withdrawals.
+  </p>
+</section>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const key="wingo_free_v2";
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+ const today=new Date().toISOString().slice(0,10);
+ if(saved.day!==today)saved={day:today,points:0,rounds:0,daily:0,history:[]};
+ saved.points=Number(saved.points)||0;
+ saved.rounds=Number(saved.rounds)||0;
+ saved.daily=Number(saved.daily)||0;
+ saved.history=Array.isArray(saved.history)?saved.history:[];
+ let colorPick=null,numberPick=null,remaining=30,timer=null,sound=true,started=false,audio=null;
+
+ function save(){
+  try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+  update();
+ }
+ function update(){
+  $("wgPoints").textContent=saved.points;
+  $("wgRounds").textContent=saved.rounds;
+  $("wgDaily").textContent=Math.min(saved.daily,5)+"/5";
+  $("wgChallenge").textContent=saved.daily>=5?"Challenge completed! Great job!":"Play "+(5-Math.min(saved.daily,5))+" more rounds today.";
+  $("wgBadge").textContent=saved.daily>=5?"🏅 Daily Player Badge Unlocked!":"";
+  $("wgHistory").innerHTML=saved.history.length?saved.history.map(x=>"<span>"+x.n+"<br><small>"+x.c+"</small></span>").join(""):"No results yet";
+ }
+ function beep(freq=700,duration=.12){
+  if(!sound)return;
+  try{
+   audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+   if(audio.state==="suspended")audio.resume();
+   const osc=audio.createOscillator(),gain=audio.createGain();
+   osc.frequency.value=freq;
+   gain.gain.value=.07;
+   osc.connect(gain);gain.connect(audio.destination);
+   osc.start();osc.stop(audio.currentTime+duration);
+  }catch(e){}
+ }
+ function getColor(n){
+  if(n===0||n===5)return "Violet";
+  return n%2===0?"Red":"Green";
+ }
+ function selectColor(c){
+  colorPick=c;
+  $("wgColorPick").textContent="Selected: "+c;
+ }
+ function selectNumber(n){
+  numberPick=n;
+  $("wgNumberPick").textContent="Selected: "+n;
+ }
+ document.querySelectorAll("#wingoGame [data-color]").forEach(b=>{
+  b.addEventListener("click",()=>selectColor(b.dataset.color));
+ });
+ document.querySelectorAll("#wingoGame [data-number]").forEach(b=>{
+  b.addEventListener("click",()=>selectNumber(Number(b.dataset.number)));
+ });
+ $("wgSound").onclick=()=>{
+  sound=!sound;
+  $("wgSound").textContent=sound?"🔊 Sound ON":"🔇 Sound OFF";
+  if(sound)beep();
+ };
+ function finishRound(){
+  const n=Math.floor(Math.random()*10),c=getColor(n);
+  let earned=0;
+  if(numberPick!==null&&numberPick===n)earned+=10;
+  if(colorPick!==null&&colorPick===c)earned+=5;
+  saved.points+=earned;
+  saved.rounds++;
+  saved.daily++;
+  saved.history.unshift({n,c});
+  saved.history=saved.history.slice(0,20);
+  save();
+  $("wgResult").textContent=n+" - "+c;
+  $("wgResult").style.color=c==="Red"?"#f87171":c==="Green"?"#4ade80":"#c084fc";
+  $("wgResult").style.transform="scale(1.2)";
+  setTimeout(()=>$("wgResult").style.transform="scale(1)",400);
+  $("wgResultText").textContent=earned?"You earned "+earned+" free points!":"Round complete. Try again!";
+  $("wgStatus").textContent="Round completed";
+  beep(950,.25);
+  if(navigator.vibrate)navigator.vibrate(120);
+  colorPick=null;numberPick=null;
+  $("wgColorPick").textContent="No colour selected";
+  $("wgNumberPick").textContent="No number selected";
+ }
+ function tick(){
+  remaining--;
+  $("wgTimer").textContent=remaining;
+  if(remaining<=5&&remaining>0)beep(remaining===1?1000:650,.1);
+  if(remaining<=0){
+   clearInterval(timer);timer=null;
+   finishRound();
+   setTimeout(()=>{if(started)beginRound()},2500);
+  }
+ }
+ function beginRound(){
+  remaining=Number($("wgDuration").value)||30;
+  $("wgTimer").textContent=remaining;
+  $("wgStatus").textContent="Round running — make your free selections";
+  $("wgResultText").textContent="Waiting for result";
+  timer=setInterval(tick,1000);
+ }
+ $("wgStart").onclick=()=>{
+  if(timer)return;
+  started=true;
+  $("wgStart").textContent="Game Running";
+  beginRound();
+  beep();
+ };
+ $("wgDuration").onchange=()=>{
+  if(timer){
+   clearInterval(timer);timer=null;
+   beginRound();
+  }else{
+   remaining=Number($("wgDuration").value)||30;
+   $("wgTimer").textContent=remaining;
+  }
+ };
+ update();
+})();
+</script>
+<!-- END WINGO GAME -->
 </body>
 </html>
