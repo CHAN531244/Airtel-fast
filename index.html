@@ -3,106 +3,50 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wingo Game</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #101522;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #202b40;
-  padding: 20px;
-  text-align: center;
-  font-size: 25px;
-  font-weight: bold;
-  color: #ffc83d;
-}
-
-.container {
-  max-width: 500px;
-  margin: auto;
-  padding: 15px;
-}
-
-.card {
-  background: #202b40;
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 15px;
-  text-align: center;
-}
-
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 7px;
-}
-
-button {
-  border: none;
-  padding: 12px 5px;
-  border-radius: 8px;
-  color: white;
-  background: #35445f;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button.active {
-  background: #ffb52e;
-  color: #111;
-}
-
-.timer {
-  font-size: 38px;
-  color: #ffca45;
-  margin: 15px;
-  font-weight: bold;
-}
-
-.result {
-  font-size: 32px;
-  font-weight: bold;
-  margin: 15px;
-}
-
-.red { color: #ff4545; }
-.green { color: #25df91; }
-.violet { color: #bd75ff; }
-
-.history {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
-}
-
-.history th,
-.history td {
-  padding: 12px 5px;
-  border-bottom: 1px solid #39465d;
-  font-size: 13px;
-}
-
-h3 {
-  color: #ffc83d;
-}
-
-.small-note {
-  color: #aab5c8;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f2f6;font-family:Arial;color:#222}
+header{background:#252e43;color:white;text-align:center;padding:20px;font-size:25px;font-weight:bold}
+.container{max-width:500px;margin:auto;padding:12px}
+.card{background:white;border-radius:13px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #0001}
+h3{font-size:16px;margin:8px 0 14px}
+button{border:0;border-radius:9px;padding:13px 5px;color:white;font-weight:bold;cursor:pointer}
+.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.mode{background:#39465f;font-size:12px}
+.mode.active{background:#f2b33c;color:#222}
+.timerbox{background:#fff0d2;text-align:center}
+.timer{font-size:40px;font-weight:bold;color:#e58d00}
+.period{font-size:12px;word-break:break-all}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.green{background:#13b875}
+.red{background:#ed4555}
+.violet{background:#9d49d3}
+.orange{background:#f09b28}
+.blue{background:#397bd5}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.num{height:55px;border-radius:50%;background:white;color:#222;border:3px solid #ccc;font-size:23px}
+.num.green{color:#13b875;border-color:#13b875}
+.num.red{color:#ed4555;border-color:#ed4555}
+.num.violet{color:#9d49d3;border-color:#9d49d3}
+.multis{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.multi{background:#39465f;font-size:12px}
+.multi.active{background:#eeb43e;color:#222}
+.bigsmall{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bigsmall button{font-size:19px}
+.selected{outline:3px solid #ffbd3e;outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:15px}
+.tab{background:#39465f}
+.tab.active{background:#efb33d;color:#222}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:center;padding:12px 3px;border-bottom:1px solid #eee}
+th{background:#edf0f5}
+.chart{display:flex;align-items:end;height:140px;gap:6px}
+.bar{flex:1;text-align:center;color:white;border-radius:5px 5px 0 0;font-size:12px;min-width:0}
+.note{text-align:center;color:#888;font-size:11px;line-height:1.5}
 </style>
 </head>
-
 <body>
 
 <header>WINGO GAME</header>
@@ -110,32 +54,70 @@ h3 {
 <div class="container">
 
 <div class="card">
-<h3>Select Game Time</h3>
-
-<div class="tabs">
-<button onclick="setMode(1,this)" class="active">1 Min</button>
-<button onclick="setMode(3,this)">3 Min</button>
-<button onclick="setMode(5,this)">5 Min</button>
-<button onclick="setMode(10,this)">10 Min</button>
+<h3>Select Game</h3>
+<div class="modes">
+<button class="mode active" onclick="changeMode(30,this)">30 Sec</button>
+<button class="mode" onclick="changeMode(60,this)">1 Min</button>
+<button class="mode" onclick="changeMode(180,this)">3 Min</button>
+<button class="mode" onclick="changeMode(300,this)">5 Min</button>
+<button class="mode" onclick="changeMode(600,this)">10 Min</button>
 </div>
 </div>
 
-<div class="card">
+<div class="card timerbox">
 <h3>Current Period</h3>
-<div id="period">Loading...</div>
-
-<h3>Countdown</h3>
-<div class="timer" id="timer">01:00</div>
-
+<div class="period" id="period"></div>
+<h3>Time Remaining</h3>
+<div class="timer" id="timer">00:30</div>
 <h3>Latest Result</h3>
-<div class="result" id="result">--</div>
-<div id="size">Waiting for result</div>
+<div id="latest" style="font-size:30px;font-weight:bold">--</div>
+<div id="latestColor">Waiting for result</div>
 </div>
 
 <div class="card">
-<h3>Result History</h3>
+<h3>Select Color</h3>
+<div class="colors">
+<button class="green" onclick="choose('Green',this)">Green</button>
+<button class="violet" onclick="choose('Violet',this)">Violet</button>
+<button class="red" onclick="choose('Red',this)">Red</button>
+</div>
+</div>
 
-<table class="history">
+<div class="card">
+<h3>Select Number</h3>
+<div class="numbers" id="numbers"></div>
+</div>
+
+<div class="card">
+<h3>Select Multiplier</h3>
+<div class="multis">
+<button class="multi active" onclick="setMulti(1,this)">X1</button>
+<button class="multi" onclick="setMulti(5,this)">X5</button>
+<button class="multi" onclick="setMulti(10,this)">X10</button>
+<button class="multi" onclick="setMulti(20,this)">X20</button>
+<button class="multi" onclick="setMulti(50,this)">X50</button>
+<button class="multi" onclick="setMulti(100,this)">X100</button>
+</div>
+
+<h3>Big / Small</h3>
+<div class="bigsmall">
+<button class="orange" onclick="choose('Big',this)">BIG</button>
+<button class="blue" onclick="choose('Small',this)">SMALL</button>
+</div>
+
+<p class="note">Demo selections only. No real money or betting.</p>
+</div>
+
+<div class="card">
+<div class="tabs">
+<button class="tab active" onclick="showTab('history',this)">Game History</button>
+<button class="tab" onclick="showTab('chart',this)">Chart</button>
+<button class="tab" onclick="showTab('mine',this)">My History</button>
+</div>
+
+<div id="history">
+<h3>Game History</h3>
+<table>
 <thead>
 <tr>
 <th>Period</th>
@@ -144,119 +126,326 @@ h3 {
 <th>Size</th>
 </tr>
 </thead>
-<tbody id="history"></tbody>
+<tbody id="historyRows"></tbody>
 </table>
 </div>
 
-<div class="card">
-<p class="small-note">
-Demo game for entertainment only.
-No real-money betting or payments.
-</p>
+<div id="chart" style="display:none">
+<h3>Result Chart</h3>
+<div class="chart" id="chartBars"></div>
 </div>
+
+<div id="mine" style="display:none">
+<h3>My History</h3>
+<div id="myRows">No selections yet</div>
+</div>
+</div>
+
+<p class="note">
+Original entertainment demo. Random results.
+Not connected to BDG WIN.
+</p>
 
 </div>
 
 <script>
-let minutes = 1;
-let remaining = 60;
-let periodNumber = 1;
-let historyData = [];
+const modes=[30,60,180,300,600];
 
-function setMode(value, button) {
-  minutes = value;
-  remaining = value * 60;
+let currentMode=30;
+let remaining=30;
 
-  document.querySelectorAll(".tabs button")
-    .forEach(b => b.classList.remove("active"));
+let rounds={
+ 30:1,
+ 60:1,
+ 180:1,
+ 300:1,
+ 600:1
+};
 
-  button.classList.add("active");
+let histories={
+ 30:[],
+  60:[],
+  180:[],
+  300:[],
+  600:[]
+};
 
-  updateTimer();
-  updatePeriod();
+let selections=[];
+let selected=null;
+let multiplierValue=1;
+
+function periodID(){
+ return "W"+currentMode+"-"+
+ String(rounds[currentMode]).padStart(8,"0");
 }
 
-function updateTimer() {
-  let m = Math.floor(remaining / 60);
-  let s = remaining % 60;
-
-  document.getElementById("timer").innerText =
-    String(m).padStart(2,"0") + ":" +
-    String(s).padStart(2,"0");
+function updatePeriod(){
+ document.getElementById("period").textContent=periodID();
 }
 
-function updatePeriod() {
-  document.getElementById("period").innerText =
-    "W" + minutes + "-" +
-    String(periodNumber).padStart(6,"0");
+function updateTimer(){
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
 }
 
-function generateResult() {
-  let number = Math.floor(Math.random() * 10);
+function colorOf(n){
+ if(n===0||n===5)return "Violet";
+ return n%2===0?"Red":"Green";
+}
 
-  let color;
+function colorClass(c){
+ return c.toLowerCase();
+}
 
-  if (number === 0 || number === 5) {
-    color = "Violet";
-  } else if (number % 2 === 0) {
-    color = "Red";
-  } else {
-    color = "Green";
-  }
+function colorHex(c){
+ return c==="Green"?"#13b875":
+ c==="Red"?"#ed4555":"#9d49d3";
+}
 
-  let size = number >= 5 ? "Big" : "Small";
+function changeMode(seconds,button){
+ currentMode=seconds;
+ remaining=seconds;
+ selected=null;
+ multiplierValue=1;
 
-  document.getElementById("result").innerText = number;
-  document.getElementById("result").className =
-    "result " + color.toLowerCase();
+ document.querySelectorAll(".mode").forEach(b=>{
+  b.classList.remove("active");
+ });
 
-  document.getElementById("size").innerText =
-    color + " | " + size;
+ button.classList.add("active");
 
-  historyData.unshift({
-    period: "W" + minutes + "-" +
-      String(periodNumber).padStart(6,"0"),
-    number: number,
-    color: color,
-    size: size
+ document.querySelectorAll(".selected").forEach(b=>{
+  b.classList.remove("selected");
+ });
+
+ document.querySelectorAll(".multi").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ document.querySelector(".multi").classList.add("active");
+
+ updatePeriod();
+ updateTimer();
+ showHistory();
+ showChart();
+ showMyHistory();
+}
+
+function choose(value,button){
+ selected=value;
+
+ document.querySelectorAll(
+ ".colors button,.numbers button,.bigsmall button"
+ ).forEach(b=>{
+  b.classList.remove("selected");
+ });
+
+ button.classList.add("selected");
+}
+
+function setMulti(value,button){
+ multiplierValue=value;
+
+ document.querySelectorAll(".multi").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+}
+
+function createNumbers(){
+ const box=document.getElementById("numbers");
+
+ for(let i=0;i<10;i++){
+  let b=document.createElement("button");
+
+  b.className="num "+colorClass(colorOf(i));
+  b.textContent=i;
+
+  b.onclick=function(){
+   choose("Number "+i,b);
+  };
+
+  box.appendChild(b);
+ }
+}
+
+function generateResult(){
+
+ let n=Math.floor(Math.random()*10);
+ let c=colorOf(n);
+ let size=n>=5?"Big":"Small";
+ let p=periodID();
+
+ let data={
+  period:p,
+  number:n,
+  color:c,
+  size:size
+ };
+
+ histories[currentMode].unshift(data);
+
+ histories[currentMode]=
+ histories[currentMode].slice(0,30);
+
+ if(selected){
+  selections.unshift({
+   period:p,
+   mode:currentMode,
+   choice:selected,
+   multiplier:multiplierValue,
+   result:n
   });
 
-  historyData = historyData.slice(0,20);
+  selections=selections.slice(0,50);
+ }
 
-  showHistory();
+ document.getElementById("latest").textContent=n;
 
-  periodNumber++;
-  updatePeriod();
+ document.getElementById("latest").style.color=colorHex(c);
+
+ document.getElementById("latestColor").textContent=
+ c+" | "+size;
+
+ selected=null;
+ multiplierValue=1;
+
+ document.querySelectorAll(".selected").forEach(b=>{
+  b.classList.remove("selected");
+ });
+
+ document.querySelectorAll(".multi").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ document.querySelector(".multi").classList.add("active");
+
+ rounds[currentMode]++;
+
+ remaining=currentMode;
+
+ updatePeriod();
+ updateTimer();
+ showHistory();
+ showChart();
+ showMyHistory();
 }
 
-function showHistory() {
-  document.getElementById("history").innerHTML =
-    historyData.map(item => `
-      <tr>
-        <td>${item.period}</td>
-        <td>${item.number}</td>
-        <td class="${item.color.toLowerCase()}">
-          ${item.color}
-        </td>
-        <td>${item.size}</td>
-      </tr>
-    `).join("");
+function showHistory(){
+
+ let rows=document.getElementById("historyRows");
+ rows.innerHTML="";
+
+ histories[currentMode].forEach(d=>{
+
+  let tr=document.createElement("tr");
+
+  let td1=document.createElement("td");
+  let td2=document.createElement("td");
+  let td3=document.createElement("td");
+  let td4=document.createElement("td");
+
+  td1.textContent=d.period;
+  td2.textContent=d.number;
+  td2.style.fontWeight="bold";
+
+  td3.textContent=d.color;
+  td3.style.color=colorHex(d.color);
+
+  td4.textContent=d.size;
+
+  tr.append(td1,td2,td3,td4);
+  rows.appendChild(tr);
+ });
 }
 
-setInterval(function() {
-  remaining--;
+function showChart(){
 
-  if (remaining <= 0) {
-    generateResult();
-    remaining = minutes * 60;
-  }
+ let box=document.getElementById("chartBars");
+ box.innerHTML="";
 
-  updateTimer();
-}, 1000);
+ histories[currentMode]
+ .slice(0,10)
+ .reverse()
+ .forEach(d=>{
 
-updateTimer();
+  let b=document.createElement("div");
+
+  b.className="bar";
+  b.style.height=(30+d.number*10)+"px";
+  b.style.background=colorHex(d.color);
+  b.textContent=d.number;
+
+  box.appendChild(b);
+ });
+}
+
+function showMyHistory(){
+
+ let box=document.getElementById("myRows");
+ box.innerHTML="";
+
+ let filtered=selections.filter(
+  s=>s.mode===currentMode
+ );
+
+ if(filtered.length===0){
+  box.textContent="No selections yet";
+  return;
+ }
+
+ filtered.forEach(s=>{
+
+  let p=document.createElement("p");
+
+  p.textContent=
+  s.period+" | "+s.choice+
+  " | X"+s.multiplier+
+  " | Result: "+s.result;
+
+  box.appendChild(p);
+ });
+}
+
+function showTab(name,button){
+
+ ["history","chart","mine"].forEach(id=>{
+  document.getElementById(id).style.display=
+  id===name?"block":"none";
+ });
+
+ document.querySelectorAll(".tab").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ if(name==="history")showHistory();
+ if(name==="chart")showChart();
+ if(name==="mine")showMyHistory();
+}
+
+createNumbers();
 updatePeriod();
-</script>
+updateTimer();
 
+setInterval(function(){
+
+ remaining--;
+
+ if(remaining<=0){
+  generateResult();
+ }
+
+ updateTimer();
+
+},1000);
+
+</script>
 </body>
 </html>
