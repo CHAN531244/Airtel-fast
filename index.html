@@ -4,508 +4,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Airtel Fast - Play free online games, enjoy puzzles and challenges.">
-<title>Airtel Fast - Free Online Games</title>
+<title>Airtel Fast - Free Games</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090817;--panel:#15132b;--purple:#8b5cf6;--pink:#ec4899;--text:#f8f7ff;--muted:#aaa5c3;--line:#30294e}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#30205c 0,#090817 48%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{padding:17px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b0919e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:#b58cff}
-nav{display:flex;gap:18px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:14px}
-button{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,var(--purple),var(--pink));color:white;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.97)}
-button.secondary{background:#292442;border:1px solid #443b67}
-main{max-width:1100px;margin:auto;padding:25px 18px 60px}
-.hero{padding:36px 25px;border:1px solid #48356e;border-radius:25px;background:linear-gradient(125deg,#241847,#17132c 65%,#35163c);position:relative;overflow:hidden}
-.hero:after{content:"🎮";position:absolute;right:30px;top:25px;font-size:90px;opacity:.15}
-.tag{color:#d6baff;font-size:12px;letter-spacing:2px;font-weight:bold}
-h1{font-size:clamp(30px,6vw,48px);margin:12px 0}
-.hero p{color:#c3bdd7;line-height:1.6;max-width:570px}
-.section-title{margin:32px 0 15px;font-size:22px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.game-card{background:linear-gradient(145deg,#1b1834,#111022);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.2s}
-.game-card:hover{transform:translateY(-4px);border-color:#8b5cf6}
-.game-icon{font-size:43px}.game-card h3{margin:12px 0 7px}.game-card p{color:var(--muted);font-size:13px;min-height:34px;line-height:1.5}
-.game-card button{width:100%;margin-top:10px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:20px}
-.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-input{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #40375f;border-radius:11px;background:#0d0b1c;color:white;outline:none}
-input:focus{border-color:var(--purple)}
-label{font-size:13px;color:#c8c1dd}
+body{margin:0;background:#100b20;color:#fff;font-family:Arial,sans-serif}
+header{background:#21143c;padding:18px;text-align:center}
+h1{color:#d0aaff;margin:0}
+nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:12px}
+button{background:#7545c8;color:white;border:0;border-radius:9px;padding:11px 15px;cursor:pointer;margin:3px}
+button:hover{background:#9568e5}
+main{max-width:900px;margin:auto;padding:12px}
+.card{background:#211735;border:1px solid #49316c;border-radius:14px;padding:17px;margin:13px 0}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#130e22;color:white;border:1px solid #62458a;border-radius:8px}
+h2{color:#d4b5ff}
+.small{color:#c3b5d8;font-size:13px}
 .hidden{display:none!important}
-#gameArea{margin-top:22px}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.game-box{margin-top:15px;background:#0d0b1c;border:1px solid var(--line);border-radius:17px;padding:18px;text-align:center;min-height:230px}
-.game-box button{margin:5px}
-.status{color:#c9b8ff;margin:12px 0}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:15px auto}
-.tile{height:65px;border-radius:12px;background:#292044;font-size:25px;display:grid;place-items:center;cursor:pointer;border:1px solid #49376d}
-#snakeCanvas{background:#080817;border:2px solid #49376d;border-radius:10px;max-width:100%;width:300px}
-.controls{display:grid;grid-template-columns:repeat(3,55px);justify-content:center;gap:5px;margin:12px}
-.controls button{padding:12px}
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
-@media(max-width:600px){header{padding:14px}nav{gap:10px}nav a{font-size:12px}.auth-grid{grid-template-columns:1fr}.hero{padding:27px 20px}.hero:after{font-size:65px;right:12px}.game-card{padding:17px}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{padding:16px 5px;font-size:18px}
+.red{background:#d93655}.green{background:#159b66}.violet{background:#8749ce}
+.result{font-size:30px;font-weight:bold;text-align:center;padding:15px}
+footer{text-align:center;padding:25px;color:#b9a9d0}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">AIRTEL <span>FAST</span></div>
- <nav><a href="#games">Games</a><a href="#account">Account</a></nav>
+<h1>AIRTEL FAST</h1>
+<p>Free Games & Entertainment</p>
 </header>
 
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('games')">Games</button>
+<button onclick="show('account')">Account</button>
+<button onclick="show('donate')">Donate</button>
+</nav>
+
 <main>
-<section class="hero">
- <div class="tag">FREE ONLINE GAMING</div>
- <h1>Play. Enjoy. Challenge.</h1>
- <p>Welcome to Airtel Fast! Play exciting free games, challenge yourself and try to beat your best scores.</p>
- <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button>
+<section id="home" class="card">
+<h2>Welcome to Airtel Fast</h2>
+<p>Enjoy free entertainment games and have fun!</p>
+<p class="small">Independent entertainment project. Not affiliated with Airtel.</p>
+<button onclick="show('games')">Play Games</button>
 </section>
 
-<section id="account" class="panel">
- <div id="authArea">
-  <h2>👤 Player Account</h2>
-  <p class="status">Login or create a new account to get started.</p>
-  <div class="auth-grid">
-   <div>
-    <h3>Create Account</h3>
-    <label>Email Address</label>
-    <input id="regEmail" type="email" placeholder="Enter your email">
-    <label>Password</label>
-    <input id="regPass" type="password" placeholder="At least 6 characters">
-    <button onclick="registerUser()">Create Account</button>
-   </div>
-   <div>
-    <h3>Login</h3>
-    <label>Email Address</label>
-    <input id="loginEmail" type="email" placeholder="Enter your email">
-    <label>Password</label>
-    <input id="loginPass" type="password" placeholder="Enter your password">
-    <button onclick="loginUser()">Login</button>
-   </div>
-  </div>
-  <p id="authMessage" class="status"></p>
- </div>
- <div id="profileArea" class="hidden">
-  <h2>Welcome, <span id="welcomeName">Player</span> 👋</h2>
-  <p id="userEmail" class="status"></p>
-  <label>Your Username</label>
-  <input id="usernameInput" placeholder="Enter your gaming username">
-  <button onclick="saveUsername()">Save Username</button>
-  <button class="secondary" onclick="logoutUser()">Logout</button>
-  <p id="profileMessage" class="status"></p>
- </div>
-</section>
-
-<h2 class="section-title" id="games">🎮 Choose Your Game</h2>
-<div class="games">
- <div class="game-card"><div class="game-icon">🔢</div><h3>Number Puzzle</h3><p>Arrange the numbers in the correct order.</p><button onclick="startGame('puzzle')">Play Now</button></div>
- <div class="game-card"><div class="game-icon">🐍</div><h3>Snake Game</h3><p>Control the snake and collect food.</p><button onclick="startGame('snake')">Play Now</button></div>
- <div class="game-card"><div class="game-icon">🎯</div><h3>Target Challenge</h3><p>Hit the target and increase your score.</p><button onclick="startGame('target')">Play Now</button></div>
- <div class="game-card"><div class="game-icon">🧠</div><h3>Memory Match</h3><p>Find and match the identical cards.</p><button onclick="startGame('memory')">Play Now</button></div>
+<section id="account" class="card hidden">
+<h2>Login / Register</h2>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<input id="username" placeholder="Username (for registration)">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+<button onclick="resetPassword()">Forgot Password</button>
+<p id="authMsg" class="small"></p>
+<div id="profile" class="hidden">
+<h2>Your Profile</h2>
+<p id="profileEmail"></p>
+<input id="newUsername" placeholder="New username">
+<button onclick="saveUsername()">Save Username</button>
+<input id="upi" placeholder="Your UPI ID (optional)">
+<button onclick="saveUpi()">Save UPI ID</button>
+<button onclick="changePassword()">Change Password</button>
+<button onclick="openAdmin()" id="adminButton" class="hidden">Open Admin Panel</button>
 </div>
+</section>
 
-<section id="gameArea" class="panel hidden">
- <div class="game-top"><h2 id="gameTitle">Game</h2><button class="secondary" onclick="closeGame()">✕ Close Game</button></div>
- <div id="gameBox" class="game-box"></div>
+<section id="admin" class="card hidden">
+<h2>Admin Panel</h2>
+<p class="small">Only the authorized administrator can update donation information.</p>
+<input id="bankName" placeholder="Bank Name">
+<input id="accountNumber" placeholder="Account Number">
+<input id="ifsc" placeholder="IFSC Code">
+<input id="branch" placeholder="Branch Name">
+<input id="donationUpi" placeholder="Donation UPI ID">
+<textarea id="donationMessage" placeholder="Donation Message"></textarea>
+<label>Upload QR Image</label>
+<input id="qrFile" type="file" accept="image/*">
+<button onclick="saveDonation()">Save Donation Details</button>
+<p id="adminMsg" class="small"></p>
+</section>
+
+<section id="donate" class="card hidden">
+<h2>Support Our Project</h2>
+<p id="donationText">Voluntary donations are separate from all games. Donations do not provide points, rewards or benefits.</p>
+<div id="donationDetails"></div>
+<img id="qrPreview" style="max-width:220px;width:100%;display:none;border-radius:10px">
+</section>
+
+<section id="games" class="card hidden">
+<h2>Free Games</h2>
+<button onclick="show('puzzle')">Number Puzzle</button>
+<button onclick="show('memory')">Memory Game</button>
+<button onclick="show('wingo')">Wingo</button>
+<button onclick="show('snake')">Snake Game</button>
+</section>
+
+<section id="puzzle" class="card hidden">
+<h2>Number Guessing Game</h2>
+<p>Guess a number from 1 to 10.</p>
+<input id="guess" type="number" min="1" max="10" placeholder="Enter number">
+<button onclick="playGuess()">Check</button>
+<p id="guessResult"></p>
+</section>
+
+<section id="memory" class="card hidden">
+<h2>Memory Game</h2>
+<p>Remember the number shown below.</p>
+<div class="result" id="memoryNumber">?</div>
+<button onclick="startMemory()">Start</button>
+<input id="memoryAnswer" type="number" placeholder="Enter remembered number">
+<button onclick="checkMemory()">Check</button>
+<p id="memoryResult"></p>
+</section>
+
+<section id="snake" class="card hidden">
+<h2>Snake Game</h2>
+<canvas id="snakeCanvas" width="300" height="300" style="background:#080611;width:100%;max-width:300px;display:block;margin:auto"></canvas>
+<div style="text-align:center">
+<button onclick="setDirection(0,-1)">⬆️</button><br>
+<button onclick="setDirection(-1,0)">⬅️</button>
+<button onclick="setDirection(0,1)">⬇️</button>
+<button onclick="setDirection(1,0)">➡️</button>
+<button onclick="startSnake()">Start / Restart</button>
+</div>
+<p id="snakeScore">Score: 0</p>
+</section>
+
+<section id="wingo" class="card hidden">
+<h2>Wingo - Free Entertainment</h2>
+<p class="small">Random number and colour results. No betting, deposits, cash prizes or withdrawals. Results cannot be predicted.</p>
+<div>
+<button onclick="setDuration(30)">30 Seconds</button>
+<button onclick="setDuration(60)">1 Minute</button>
+<button onclick="setDuration(180)">3 Minutes</button>
+<button onclick="setDuration(300)">5 Minutes</button>
+<button onclick="setDuration(600)">10 Minutes</button>
+</div>
+<p>Round duration: <b id="durationLabel">30 Seconds</b></p>
+<p>Next round in:</p>
+<div class="result" id="timer">30</div>
+<p>Period: <b id="period">-</b></p>
+<div class="result" id="winningNumber">-</div>
+<p id="winningColor" class="result">Waiting for result</p>
+<p>Free entertainment points: <b id="points">0</b></p>
+<p>Choose a colour for fun:</p>
+<button class="red" onclick="chooseColor('Red')">Red</button>
+<button class="green" onclick="chooseColor('Green')">Green</button>
+<button class="violet" onclick="chooseColor('Violet')">Violet</button>
+<p id="choiceMessage"></p>
+<p class="small">Your colour selection is only for entertainment and does not involve money or rewards.</p>
+<h3>Recent Results</h3>
+<div id="history"></div>
+</section>
+
+<section id="about" class="card hidden">
+<h2>About Us</h2>
+<p>Airtel Fast is an independent free entertainment website offering simple games.</p>
+<p>It is not affiliated with or endorsed by Airtel.</p>
+</section>
+
+<section id="privacy" class="card hidden">
+<h2>Privacy Policy</h2>
+<p>We use account information to provide login and profile features. We do not sell user passwords. Never share your password or OTP with anyone.</p>
+</section>
+
+<section id="contact" class="card hidden">
+<h2>Contact</h2>
+<p>For support, contact the website administrator through the registered account email.</p>
 </section>
 </main>
 
 <footer>
- Airtel Fast — Independent free gaming project. Not affiliated with Airtel.
- <br>Free entertainment only. No betting, deposits or cash prizes.
+<p>© 2026 Airtel Fast. Independent entertainment project.</p>
+<button onclick="show('about')">About</button>
+<button onclick="show('privacy')">Privacy</button>
+<button onclick="show('contact')">Contact</button>
 </footer>
 
 <script>
-const SUPABASE_URL="https://ftkgzbkgktvfjxoynlcb.supabase.co";
-const SUPABASE_KEY="sb_publishable_XvBPtqJ03uPyZdiI6cetJA_4SIOQNRY";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null;
-const $=id=>document.getElementById(id);
-function message(id,msg){$(id).textContent=msg}
+const SUPABASE_URL = "https://ftkgzbkgktvfjxoynlcb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_XvBPtqJ03uPyZdiI6cetJA_4SIOQNRY";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-async function registerUser(){
- const email=$("regEmail").value.trim(),password=$("regPass").value;
- if(!email||password.length<6)return message("authMessage","Enter a valid email and a password with at least 6 characters.");
- const {error}=await supabaseClient.auth.signUp({email,password});
- message("authMessage",error?error.message:"Registration successful! Please check your email for the verification link.");
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="donate")loadDonation();
+if(id==="account")checkSession();
 }
-async function loginUser(){
- const email=$("loginEmail").value.trim(),password=$("loginPass").value;
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- if(error)return message("authMessage",error.message);
- currentUser=data.user;await showProfile();
+async function register(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const username=document.getElementById("username").value.trim();
+if(!email||!password||!username){authMsg.textContent="Please fill all fields.";return}
+const {data,error}=await db.auth.signUp({email,password});
+if(error){authMsg.textContent=error.message;return}
+if(data.user){
+const {error:e}=await db.from("profiles").upsert({user_id:data.user.id,username:username},{onConflict:"user_id"});
+authMsg.textContent=e?e.message:"Registration successful. Check your email to verify your account.";
 }
-async function logoutUser(){
- await supabaseClient.auth.signOut();currentUser=null;
- $("profileArea").classList.add("hidden");$("authArea").classList.remove("hidden");
 }
-async function showProfile(){
- if(!currentUser)return;
- $("authArea").classList.add("hidden");$("profileArea").classList.remove("hidden");
- $("userEmail").textContent=currentUser.email;
- const {data}=await supabaseClient.from("profiles").select("username").eq("user_id",currentUser.id).maybeSingle();
- const username=data?.username||"";
- $("usernameInput").value=username;
- $("welcomeName").textContent=username||"Player";
+async function login(){
+const {data,error}=await db.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+authMsg.textContent=error?error.message:"Login successful.";
+if(!error)await checkSession();
+}
+async function logout(){
+await db.auth.signOut();
+authMsg.textContent="Logged out.";
+profile.classList.add("hidden");
+admin.classList.add("hidden");
+}
+async function resetPassword(){
+const e=email.value.trim();
+if(!e){authMsg.textContent="Enter your email first.";return}
+const {error}=await db.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+authMsg.textContent=error?error.message:"Password reset link sent if the account exists.";
+}
+async function checkSession(){
+const {data}=await db.auth.getUser();
+if(!data.user){profile.classList.add("hidden");return}
+profile.classList.remove("hidden");
+profileEmail.textContent=data.user.email;
+const {data:p}=await db.from("profiles").select("username,role,upi_id").eq("user_id",data.user.id).maybeSingle();
+if(p){
+newUsername.value=p.username||"";
+upi.value=p.upi_id||"";
+if(p.role==="admin")adminButton.classList.remove("hidden");
+else adminButton.classList.add("hidden");
+}
 }
 async function saveUsername(){
- if(!currentUser)return;
- const username=$("usernameInput").value.trim();
- if(!username)return message("profileMessage","Please enter a username first.");
- const {error}=await supabaseClient.from("profiles").upsert(
-  {user_id:currentUser.id,username},
-  {onConflict:"user_id"}
- );
- if(error)return message("profileMessage",error.message);
- $("welcomeName").textContent=username;
- message("profileMessage","Username saved successfully! ✅");
+const {data}=await db.auth.getUser();if(!data.user)return;
+const {error}=await db.from("profiles").upsert({user_id:data.user.id,username:newUsername.value.trim()},{onConflict:"user_id"});
+authMsg.textContent=error?error.message:"Username saved.";
 }
-supabaseClient.auth.getSession().then(({data})=>{
- if(data.session){currentUser=data.session.user;showProfile();}
+async function saveUpi(){
+const {data}=await db.auth.getUser();if(!data.user)return;
+const {error}=await db.from("profiles").upsert({user_id:data.user.id,upi_id:upi.value.trim()},{onConflict:"user_id"});
+authMsg.textContent=error?error.message:"UPI ID saved.";
+}
+async function changePassword(){
+const p=prompt("Enter your new password:");
+if(!p||p.length<6){authMsg.textContent="Password must be at least 6 characters.";return}
+const {error}=await db.auth.updateUser({password:p});
+authMsg.textContent=error?error.message:"Password updated.";
+}
+async function openAdmin(){
+show("admin");
+const {data}=await db.from("donation_settings").select("*").eq("id",1).maybeSingle();
+if(data){
+bankName.value=data.bank_name||"";
+accountNumber.value=data.account_number||"";
+ifsc.value=data.ifsc_code||"";
+branch.value=data.branch_name||"";
+donationUpi.value=data.upi_id||"";
+donationMessage.value=data.donation_message||"";
+}
+}
+async function saveDonation(){
+const {data:user}=await db.auth.getUser();
+if(!user.user){adminMsg.textContent="Please login.";return}
+const {data:prof}=await db.from("profiles").select("role").eq("user_id",user.user.id).maybeSingle();
+if(prof?.role!=="admin"){adminMsg.textContent="Admin access required.";return}
+let qrUrl=null;
+const file=qrFile.files[0];
+if(file){
+const path="donation-qr-"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9.]/g,"");
+const {data,error}=await db.storage.from("donation-qr").upload(path,file,{upsert:true});
+if(error){adminMsg.textContent=error.message;return}
+qrUrl=db.storage.from("donation-qr").getPublicUrl(data.path).data.publicUrl;
+}
+const row={
+id:1,bank_name:bankName.value,account_number:accountNumber.value,
+ifsc_code:ifsc.value,branch_name:branch.value,upi_id:donationUpi.value,
+donation_message:donationMessage.value
+};
+if(qrUrl)row.qr_image_url=qrUrl;
+const {error}=await db.from("donation_settings").upsert(row);
+adminMsg.textContent=error?error.message:"Donation details saved.";
+}
+async function loadDonation(){
+const {data,error}=await db.from("donation_settings").select("*").eq("id",1).maybeSingle();
+if(error){donationDetails.textContent="Donation information is not available.";return}
+if(!data){donationDetails.textContent="No donation details have been added.";return}
+donationText.textContent=data.donation_message||"Voluntary support is appreciated.";
+donationDetails.innerHTML="";
+["bank_name","account_number","ifsc_code","branch_name","upi_id"].forEach(k=>{
+if(data[k]){
+const p=document.createElement("p");
+p.textContent=k.replaceAll("_"," ").toUpperCase()+": "+data[k];
+donationDetails.appendChild(p);
+}
 });
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
- if(session){currentUser=session.user;showProfile();}
-});
-
-let gameTimer=null,snakeTimer=null;
-function clearTimers(){clearInterval(gameTimer);clearInterval(snakeTimer)}
-function startGame(type){
- clearTimers();
- $("gameArea").classList.remove("hidden");
- $("gameArea").scrollIntoView({behavior:"smooth"});
- const titles={puzzle:"🔢 Number Puzzle",snake:"🐍 Snake Game",target:"🎯 Target Challenge",memory:"🧠 Memory Match"};
- $("gameTitle").textContent=titles[type];
- if(type==="puzzle")puzzleGame();
- if(type==="snake")snakeGame();
- if(type==="target")targetGame();
- if(type==="memory")memoryGame();
+if(data.qr_image_url){
+qrPreview.src=data.qr_image_url;
+qrPreview.style.display="block";
+}else qrPreview.style.display="none";
 }
-function closeGame(){clearTimers();$("gameArea").classList.add("hidden");$("gameBox").innerHTML=""}
-
-function puzzleGame(){
- let nums=[1,2,3,4,5,6,7,8,0],moves=0;
- for(let i=nums.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[nums[i],nums[j]]=[nums[j],nums[i]]}
- if(nums.every((n,i)=>n===i+1)&&nums[8]===0)nums=[1,2,3,4,5,6,0,7,8];
- const box=$("gameBox");
- function draw(){
-  box.innerHTML=`<p class="status">Moves: ${moves} | Tap a number next to the empty space.</p><div class="tiles" id="puzzleTiles"></div><button class="secondary" onclick="startGame('puzzle')">Restart</button>`;
-  nums.forEach((n,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=n||"";b.style.visibility=n?"visible":"hidden";b.onclick=()=>move(i);$("puzzleTiles").appendChild(b)});
- }
- function move(i){
-  let z=nums.indexOf(0);
-  if([z-1,z+1,z-3,z+3].includes(i)&&!(Math.floor(i/3)!==Math.floor(z/3)&&Math.abs(i-z)===1)){
-   [nums[i],nums[z]]=[nums[z],nums[i]];moves++;draw();
-   if(nums.every((n,k)=>n===((k+1)%9)))box.innerHTML=`<h2>🎉 You Win!</h2><p>Total Moves: ${moves}</p><button onclick="startGame('puzzle')">Play Again</button>`;
-  }
- }
- draw();
+function playGuess(){
+const n=Number(guess.value);
+if(n<1||n>10){guessResult.textContent="Enter a number from 1 to 10.";return}
+const r=Math.floor(Math.random()*10)+1;
+guessResult.textContent=n===r?"Correct! 🎉":"Try again! The number was "+r;
 }
-
-function snakeGame(){
- const box=$("gameBox");
- box.innerHTML=`<p class="status" id="snakeScore">Score: 0</p><canvas id="snakeCanvas" width="300" height="300"></canvas><div class="controls"><span></span><button onclick="snakeDir(0,-1)">↑</button><span></span><button onclick="snakeDir(-1,0)">←</button><button onclick="snakeDir(0,1)">↓</button><button onclick="snakeDir(1,0)">→</button></div><p>Use the buttons or your keyboard arrow keys to move.</p><button class="secondary" onclick="startGame('snake')">Restart</button>`;
- const c=$("snakeCanvas"),ctx=c.getContext("2d");
- let snake=[{x:6,y:6},{x:5,y:6},{x:4,y:6}],dir={x:1,y:0},food={x:10,y:8},score=0,dead=false;
- window.snakeDir=(x,y)=>{if(x!==-dir.x||y!==-dir.y)dir={x,y}};
- function tick(){
-  if(dead)return;
-  let head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(head.x<0||head.y<0||head.x>=15||head.y>=15||snake.some(s=>s.x===head.x&&s.y===head.y)){dead=true;clearInterval(snakeTimer);$("snakeScore").textContent="Game Over! Final Score: "+score;return}
-  snake.unshift(head);
-  if(head.x===food.x&&head.y===food.y){score++;$("snakeScore").textContent="Score: "+score;food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}else snake.pop();
-  ctx.clearRect(0,0,300,300);ctx.fillStyle="#ec4899";ctx.fillRect(food.x*20,food.y*20,18,18);
-  ctx.fillStyle="#a78bfa";snake.forEach(s=>ctx.fillRect(s.x*20,s.y*20,18,18));
- }
- document.onkeydown=e=>{if(e.key==="ArrowUp")snakeDir(0,-1);if(e.key==="ArrowDown")snakeDir(0,1);if(e.key==="ArrowLeft")snakeDir(-1,0);if(e.key==="ArrowRight")snakeDir(1,0)};
- snakeTimer=setInterval(tick,150);
+let memoryValue=0;
+function startMemory(){
+memoryValue=Math.floor(Math.random()*900)+100;
+memoryNumber.textContent=memoryValue;
+memoryAnswer.value="";
+memoryResult.textContent="Remember the number!";
+setTimeout(()=>{memoryNumber.textContent="???";},2500);
 }
-
-function targetGame(){
- let score=0,time=20;
- const box=$("gameBox");
- box.innerHTML=`<h3>Hit the Target!</h3><p class="status" id="targetInfo">Time: 20 | Score: 0</p><div id="targetZone" style="height:190px;position:relative;background:#17132b;border-radius:15px;overflow:hidden"></div><button class="secondary" onclick="startGame('target')">Restart</button>`;
- function place(){
-  let zone=$("targetZone");if(!zone)return;
-  zone.innerHTML="";
-  let b=document.createElement("button");b.textContent="🎯";b.style.cssText="position:absolute;font-size:28px;padding:8px;border-radius:50%;left:"+Math.random()*75+"%;top:"+Math.random()*65+"%";
-  b.onclick=()=>{score++;$("targetInfo").textContent="Time: "+time+" | Score: "+score;place()};
-  zone.appendChild(b);
- }
- place();
- gameTimer=setInterval(()=>{time--;$("targetInfo").textContent="Time: "+time+" | Score: "+score;if(time<=0){clearInterval(gameTimer);$("targetZone").innerHTML="<h2>Time's Up!</h2>";}},1000);
+function checkMemory(){
+memoryResult.textContent=Number(memoryAnswer.value)===memoryValue?"Well done! Correct.":"Not quite. Try again!";
 }
-
-function memoryGame(){
- const box=$("gameBox"),icons=["🍎","🍌","🍇","🍒","🍉","🍍","🥝","🍓"];
- let cards=[...icons,...icons].sort(()=>Math.random()-.5),open=[],matched=0,locked=false;
- box.innerHTML=`<p class="status" id="memoryInfo">Matches: 0 / 8</p><div class="tiles" id="memoryTiles"></div><button class="secondary" onclick="startGame('memory')">Restart</button>`;
- cards.forEach((v,i)=>{
-  let b=document.createElement("button");b.className="tile";b.textContent="❔";
-  b.onclick=()=>{
-   if(locked||open.includes(i)||b.dataset.done)return;
-   b.textContent=v;open.push(i);
-   if(open.length===2){
-    locked=true;let [a,d]=open;
-    if(cards[a]===cards[d]){
-     document.querySelectorAll("#memoryTiles button")[a].dataset.done="1";
-     document.querySelectorAll("#memoryTiles button")[d].dataset.done="1";
-     matched++;$("memoryInfo").textContent="Matches: "+matched+" / 8";open=[];locked=false;
-     if(matched===8)$("memoryInfo").textContent="🎉 You Win!";
-    }else setTimeout(()=>{let all=document.querySelectorAll("#memoryTiles button");all[a].textContent="❔";all[d].textContent="❔";open=[];locked=false},700);
-   }
-  };
-  $("memoryTiles").appendChild(b);
- });
+let duration=30,remaining=30,round=1,choice="",pointsCount=Number(localStorage.getItem("af_points")||0),history=[];
+function setDuration(d){
+duration=d;remaining=d;
+durationLabel.textContent=d>=60?(d/60)+" Minute"+(d>60?"s":""):"30 Seconds";
+timer.textContent=remaining;
 }
+function chooseColor(c){
+choice=c;
+choiceMessage.textContent="Your selection: "+c+" (free entertainment only)";
+}
+function colorFor(n){
+if(n===0||n===5)return "Violet";
+return n%2===0?"Red":"Green";
+}
+function finishRound(){
+const n=Math.floor(Math.random()*10);
+const c=colorFor(n);
+winningNumber.textContent=n;
+winningColor.textContent=c;
+winningColor.style.color=c.toLowerCase()==="violet"?"#c58cff":c.toLowerCase();
+if(choice && choice===c){pointsCount+=1;localStorage.setItem("af_points",pointsCount)}
+points.textContent=pointsCount;
+history.unshift("Round "+round+": "+n+" - "+c);
+history=history.slice(0,8);
+document.getElementById("history").innerHTML=history.map(x=>"<p>"+x+"</p>").join("");
+period.textContent=round;
+round++;
+choice="";
+choiceMessage.textContent="New round started. Choose a colour if you like.";
+}
+setInterval(()=>{
+remaining--;
+if(remaining<=0){finishRound();remaining=duration}
+timer.textContent=remaining;
+},1000);
+points.textContent=pointsCount;
+
+// Simple Snake Game
+const canvas=document.getElementById("snakeCanvas"),ctx=canvas.getContext("2d");
+let snake=[{x:10,y:10}],food={x:5,y:5},dir={x:1,y:0},snakeRun=false,score=0;
+function setDirection(x,y){if(!(x===-dir.x&&y===-dir.y))dir={x,y}}
+function startSnake(){
+snake=[{x:10,y:10}];dir={x:1,y:0};score=0;snakeRun=true;
+document.getElementById("snakeScore").textContent="Score: 0";
+}
+setInterval(()=>{
+ctx.clearRect(0,0,300,300);
+ctx.fillStyle="#24d18a";ctx.fillRect(food.x*15,food.y*15,14,14);
+snake.forEach(s=>{ctx.fillStyle="#b68aff";ctx.fillRect(s.x*15,s.y*15,14,14)});
+if(!snakeRun)return;
+const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+if(head.x<0||head.y<0||head.x>=20||head.y>=20||snake.some(s=>s.x===head.x&&s.y===head.y)){snakeRun=false;return}
+snake.unshift(head);
+if(head.x===food.x&&head.y===food.y){
+score++;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
+document.getElementById("snakeScore").textContent="Score: "+score;
+}else snake.pop();
+},180);
+checkSession();
 </script>
- 
-<!-- About Us -->
-<section id="about" style="padding:25px;margin:20px 0;background:#21143d;border-radius:15px;color:white;">
-  <h2>About Us</h2>
-  <p>Airtel Fast is an independent online entertainment project offering free games for everyone.</p>
-  <p>Enjoy Number Puzzle, Snake, Target Challenge and Memory Match games.</p>
-  <p>We are not affiliated with or endorsed by Airtel.</p>
-</section>
-
-<!-- Privacy Policy -->
-<section id="privacy" style="padding:25px;margin:20px 0;background:#21143d;border-radius:15px;color:white;">
-  <h2>Privacy Policy</h2>
-  <p>We respect your privacy and aim to protect your information.</p>
-  <p>Our website uses Supabase Authentication to manage user accounts. Your email address is processed for login and registration. Your username may be stored with your account ID.</p>
-  <p>We do not currently collect UPI IDs or process deposits, payments or withdrawals.</p>
-  <p>Website hosting and service providers may process basic technical information to operate the website.</p>
-  <p>We may update this policy if our services change. For privacy questions, contact us at krsachin725@gmail.com.</p>
-  <p>Last updated: 16 December 2026</p>
-</section>
-
-<!-- Contact Us -->
-<section id="contact" style="padding:25px;margin:20px 0;background:#21143d;border-radius:15px;color:white;">
-  <h2>Contact Us</h2>
-  <p>For questions, feedback or support, contact us by email:</p>
-  <p><a href="mailto:krsachin725@gmail.com" style="color:#c4a5ff;">krsachin725@gmail.com</a></p>
-</section>
- 
-<!-- WINGO FREE GAME -->
-<style>
-#wingoGame{background:linear-gradient(145deg,#170d30,#302052);color:white;padding:20px;border-radius:18px;margin:25px 0;font-family:Arial,sans-serif}
-#wingoGame *{box-sizing:border-box}
-#wingoGame h2{text-align:center;color:#d8b4fe}
-#wingoGame .wg-panel{background:#ffffff12;padding:15px;border-radius:13px;margin:12px 0;text-align:center}
-#wingoGame .wg-timer{font-size:48px;font-weight:bold;color:#facc15}
-#wingoGame button,#wingoGame select{border:0;border-radius:10px;padding:11px;margin:4px;font-weight:bold;cursor:pointer}
-#wingoGame button:disabled{opacity:.4}
-#wingoGame .wg-red{background:#ef4444;color:white}
-#wingoGame .wg-green{background:#16a34a;color:white}
-#wingoGame .wg-violet{background:#9333ea;color:white}
-#wingoGame .wg-number{background:#eee;color:#24123d;min-width:42px;font-size:17px}
-#wingoGame .wg-main{background:#c084fc;color:#1e1035}
-#wingoGame .wg-result{font-size:38px;font-weight:bold;transition:transform .3s}
-#wingoGame .wg-muted{color:#d1c5e8;font-size:13px}
-#wingoGame .wg-history{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#wingoGame .wg-history span{padding:9px;border-radius:9px;background:#ffffff20;min-width:40px;text-align:center}
-#wingoGame .wg-stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
-#wingoGame .wg-stats strong{display:block;font-size:22px;color:#facc15}
-#wingoGame button:focus-visible{outline:2px solid white}
-</style>
-
-<section id="wingoGame">
-  <h2>🎮 WINGO FREE</h2>
-  <p style="text-align:center">Play for fun • Free points only</p>
-
-  <div class="wg-stats wg-panel">
-    <div>My Points<strong id="wgPoints">0</strong></div>
-    <div>Rounds Played<strong id="wgRounds">0</strong></div>
-    <div>Daily Challenge<strong id="wgDaily">0/5</strong></div>
-  </div>
-
-  <div class="wg-panel">
-    <div class="wg-muted">NEXT RESULT IN</div>
-    <div class="wg-timer" id="wgTimer">30</div>
-    <div id="wgStatus">Press Start to play</div>
-
-    <select id="wgDuration">
-      <option value="30">30 Second Round</option>
-      <option value="60">60 Second Round</option>
-      <option value="180">3 Minute Round</option>
-      <option value="300">5 Minute Round</option>
-      <option value="600">10 Minute Round</option>
-    </select>
-    <br>
-    <button class="wg-main" id="wgStart">Start Game</button>
-    <button id="wgSound">🔊 Sound ON</button>
-  </div>
-
-  <div class="wg-panel">
-    <h3>Choose Your Colour</h3>
-    <button class="wg-red" data-color="Red">RED</button>
-    <button class="wg-green" data-color="Green">GREEN</button>
-    <button class="wg-violet" data-color="Violet">VIOLET</button>
-    <p id="wgColorPick" class="wg-muted">No colour selected</p>
-  </div>
-
-  <div class="wg-panel">
-    <h3>Choose Your Number</h3>
-    <div id="wgNumbers">
-      <button class="wg-number" data-number="0">0</button>
-      <button class="wg-number" data-number="1">1</button>
-      <button class="wg-number" data-number="2">2</button>
-      <button class="wg-number" data-number="3">3</button>
-      <button class="wg-number" data-number="4">4</button>
-      <button class="wg-number" data-number="5">5</button>
-      <button class="wg-number" data-number="6">6</button>
-      <button class="wg-number" data-number="7">7</button>
-      <button class="wg-number" data-number="8">8</button>
-      <button class="wg-number" data-number="9">9</button>
-    </div>
-    <p id="wgNumberPick" class="wg-muted">No number selected</p>
-  </div>
-
-  <div class="wg-panel">
-    <h3>Latest Result</h3>
-    <div class="wg-result" id="wgResult">--</div>
-    <div id="wgResultText">Waiting for first round</div>
-  </div>
-
-  <div class="wg-panel">
-    <h3>🏆 Daily Challenge</h3>
-    <p id="wgChallenge">Play 5 rounds today to complete your challenge.</p>
-    <div class="wg-muted">Complete the challenge to earn a free badge.</div>
-    <div id="wgBadge"></div>
-  </div>
-
-  <div class="wg-panel">
-    <h3>Recent Results</h3>
-    <div class="wg-history" id="wgHistory">No results yet</div>
-  </div>
-
-  <p class="wg-muted" style="text-align:center">
-    Free entertainment only. Points have no cash value.
-    No deposits, betting or withdrawals.
-  </p>
-</section>
-
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- const key="wingo_free_v2";
- let saved={};
- try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
- const today=new Date().toISOString().slice(0,10);
- if(saved.day!==today)saved={day:today,points:0,rounds:0,daily:0,history:[]};
- saved.points=Number(saved.points)||0;
- saved.rounds=Number(saved.rounds)||0;
- saved.daily=Number(saved.daily)||0;
- saved.history=Array.isArray(saved.history)?saved.history:[];
- let colorPick=null,numberPick=null,remaining=30,timer=null,sound=true,started=false,audio=null;
-
- function save(){
-  try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
-  update();
- }
- function update(){
-  $("wgPoints").textContent=saved.points;
-  $("wgRounds").textContent=saved.rounds;
-  $("wgDaily").textContent=Math.min(saved.daily,5)+"/5";
-  $("wgChallenge").textContent=saved.daily>=5?"Challenge completed! Great job!":"Play "+(5-Math.min(saved.daily,5))+" more rounds today.";
-  $("wgBadge").textContent=saved.daily>=5?"🏅 Daily Player Badge Unlocked!":"";
-  $("wgHistory").innerHTML=saved.history.length?saved.history.map(x=>"<span>"+x.n+"<br><small>"+x.c+"</small></span>").join(""):"No results yet";
- }
- function beep(freq=700,duration=.12){
-  if(!sound)return;
-  try{
-   audio=audio||new (window.AudioContext||window.webkitAudioContext)();
-   if(audio.state==="suspended")audio.resume();
-   const osc=audio.createOscillator(),gain=audio.createGain();
-   osc.frequency.value=freq;
-   gain.gain.value=.07;
-   osc.connect(gain);gain.connect(audio.destination);
-   osc.start();osc.stop(audio.currentTime+duration);
-  }catch(e){}
- }
- function getColor(n){
-  if(n===0||n===5)return "Violet";
-  return n%2===0?"Red":"Green";
- }
- function selectColor(c){
-  colorPick=c;
-  $("wgColorPick").textContent="Selected: "+c;
- }
- function selectNumber(n){
-  numberPick=n;
-  $("wgNumberPick").textContent="Selected: "+n;
- }
- document.querySelectorAll("#wingoGame [data-color]").forEach(b=>{
-  b.addEventListener("click",()=>selectColor(b.dataset.color));
- });
- document.querySelectorAll("#wingoGame [data-number]").forEach(b=>{
-  b.addEventListener("click",()=>selectNumber(Number(b.dataset.number)));
- });
- $("wgSound").onclick=()=>{
-  sound=!sound;
-  $("wgSound").textContent=sound?"🔊 Sound ON":"🔇 Sound OFF";
-  if(sound)beep();
- };
- function finishRound(){
-  const n=Math.floor(Math.random()*10),c=getColor(n);
-  let earned=0;
-  if(numberPick!==null&&numberPick===n)earned+=10;
-  if(colorPick!==null&&colorPick===c)earned+=5;
-  saved.points+=earned;
-  saved.rounds++;
-  saved.daily++;
-  saved.history.unshift({n,c});
-  saved.history=saved.history.slice(0,20);
-  save();
-  $("wgResult").textContent=n+" - "+c;
-  $("wgResult").style.color=c==="Red"?"#f87171":c==="Green"?"#4ade80":"#c084fc";
-  $("wgResult").style.transform="scale(1.2)";
-  setTimeout(()=>$("wgResult").style.transform="scale(1)",400);
-  $("wgResultText").textContent=earned?"You earned "+earned+" free points!":"Round complete. Try again!";
-  $("wgStatus").textContent="Round completed";
-  beep(950,.25);
-  if(navigator.vibrate)navigator.vibrate(120);
-  colorPick=null;numberPick=null;
-  $("wgColorPick").textContent="No colour selected";
-  $("wgNumberPick").textContent="No number selected";
- }
- function tick(){
-  remaining--;
-  $("wgTimer").textContent=remaining;
-  if(remaining<=5&&remaining>0)beep(remaining===1?1000:650,.1);
-  if(remaining<=0){
-   clearInterval(timer);timer=null;
-   finishRound();
-   setTimeout(()=>{if(started)beginRound()},2500);
-  }
- }
- function beginRound(){
-  remaining=Number($("wgDuration").value)||30;
-  $("wgTimer").textContent=remaining;
-  $("wgStatus").textContent="Round running — make your free selections";
-  $("wgResultText").textContent="Waiting for result";
-  timer=setInterval(tick,1000);
- }
- $("wgStart").onclick=()=>{
-  if(timer)return;
-  started=true;
-  $("wgStart").textContent="Game Running";
-  beginRound();
-  beep();
- };
- $("wgDuration").onchange=()=>{
-  if(timer){
-   clearInterval(timer);timer=null;
-   beginRound();
-  }else{
-   remaining=Number($("wgDuration").value)||30;
-   $("wgTimer").textContent=remaining;
-  }
- };
- update();
-})();
-</script>
-<!-- END WINGO GAME -->
 </body>
 </html>
