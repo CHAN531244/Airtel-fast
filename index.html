@@ -5,35 +5,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Airtel Fast - Free Gaming</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #100b20;
       color: white;
     }
+
     header {
       background: #241344;
       padding: 22px 15px;
       text-align: center;
       border-bottom: 2px solid #8b5cf6;
     }
+
     header h1 { margin: 0; color: #ff4545; }
     header p { margin-bottom: 0; color: #ddd; }
-    main { padding: 20px; max-width: 650px; margin: auto; }
-    .welcome {
+
+    main {
+      padding: 20px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .welcome, .auth, .dashboard {
       background: #24183d;
       padding: 20px;
       border-radius: 14px;
-      text-align: center;
+      margin-top: 20px;
     }
+
+    .welcome { text-align: center; }
+
     .games {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
       margin-top: 20px;
     }
+
     .game {
       background: #291b45;
       padding: 22px 10px;
@@ -41,23 +55,14 @@
       border-radius: 12px;
       border: 1px solid #6845a0;
     }
+
     .game span { font-size: 32px; }
     .game h3 { margin-bottom: 5px; }
     .game p { color: #ccc; font-size: 13px; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #aaa;
-      font-size: 13px;
-    }
-    .auth {
-      background: #24183d;
-      padding: 20px;
-      border-radius: 14px;
-      margin-top: 20px;
-      text-align: center;
-    }
-    .auth input {
+
+    .auth { text-align: center; }
+
+    input {
       display: block;
       width: 100%;
       padding: 13px;
@@ -68,7 +73,8 @@
       color: white;
       font-size: 16px;
     }
-    .auth button {
+
+    button {
       padding: 12px 18px;
       margin: 5px;
       border: 0;
@@ -78,18 +84,55 @@
       font-size: 15px;
       cursor: pointer;
     }
-    .auth button.secondary { background: #49336d; }
-    #authMessage { color: #ddd; overflow-wrap: anywhere; }
+
+    button.secondary { background: #49336d; }
+    button.danger { background: #b83250; }
+
+    .dashboard h2 { color: #c4a5fd; }
+
+    .dash-card {
+      background: #100b20;
+      padding: 15px;
+      border: 1px solid #6845a0;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .dash-card p {
+      overflow-wrap: anywhere;
+      color: #ddd;
+    }
+
+    .dash-card a {
+      color: #c4a5fd;
+      text-decoration: none;
+    }
+
+    #authMessage {
+      color: #ddd;
+      overflow-wrap: anywhere;
+    }
+
     #userInfo { overflow-wrap: anywhere; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      font-size: 13px;
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <h1>AIRTEL FAST</h1>
     <p>Play Free Games & Enjoy</p>
   </header>
 
   <main>
+
     <section class="welcome">
       <h2>Welcome to Airtel Fast</h2>
       <p>यहाँ मुफ्त गेम खेलें और मनोरंजन करें।</p>
@@ -99,52 +142,97 @@
       <h2>Account Login / Register</h2>
 
       <div id="authForms">
-        <input id="email" type="email" placeholder="अपना Email लिखें" autocomplete="email">
-        <input id="password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" autocomplete="current-password">
+        <input id="email" type="email"
+          placeholder="अपना Email लिखें" autocomplete="email">
+
+        <input id="password" type="password"
+          placeholder="पासवर्ड (कम से कम 6 अक्षर)"
+          autocomplete="current-password">
 
         <button id="loginBtn">Login</button>
         <button id="registerBtn" class="secondary">Register</button>
       </div>
 
       <div id="userInfo" hidden>
-        <p>आप लॉगिन हैं:</p>
-        <p id="userEmail"></p>
-        <button id="logoutBtn">Logout</button>
+
+        <section class="dashboard">
+          <h2>👤 My Dashboard</h2>
+
+          <div class="dash-card">
+            <h3>Welcome!</h3>
+            <p id="dashboardUsername">Username: लोड हो रहा है...</p>
+            <p id="dashboardEmail"></p>
+          </div>
+
+          <div class="dash-card">
+            <h3>🎮 My Games</h3>
+            <p><a href="#games">मेरे गेम देखें</a></p>
+            <p>आपके गेम जल्द उपलब्ध होंगे।</p>
+          </div>
+
+          <div class="dash-card">
+            <h3>👤 Profile Details</h3>
+            <input id="newUsername"
+              type="text" placeholder="अपना Username लिखें">
+
+            <button id="saveUsernameBtn">Save Username</button>
+          </div>
+
+          <div class="dash-card">
+            <h3>⚙️ Account Settings</h3>
+            <input id="newPassword" type="password"
+              placeholder="नया Password (कम से कम 6 अक्षर)">
+
+            <button id="changePasswordBtn">Change Password</button>
+          </div>
+
+          <button id="logoutBtn" class="danger">Logout</button>
+        </section>
+
       </div>
 
-      <p id="authMessage" aria-live="polite">Login या Register करें।</p>
+      <p id="authMessage" aria-live="polite">
+        Login या Register करें।
+      </p>
     </section>
 
-    <h2>Our Free Games</h2>
+    <h2 id="games">Our Free Games</h2>
+
     <section class="games">
       <div class="game">
         <span>🧩</span>
         <h3>Puzzle Game</h3>
         <p>Coming Soon</p>
       </div>
+
       <div class="game">
         <span>🐍</span>
         <h3>Snake Game</h3>
         <p>Coming Soon</p>
       </div>
+
       <div class="game">
         <span>🎯</span>
         <h3>Target Game</h3>
         <p>Coming Soon</p>
       </div>
+
       <div class="game">
         <span>🧠</span>
         <h3>Memory Game</h3>
         <p>Coming Soon</p>
       </div>
     </section>
+
   </main>
 
   <footer>
     © 2026 Airtel Fast | Free Entertainment Only
+    <p>Independent project; not affiliated with Airtel.</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     const supabaseClient = window.supabase.createClient(
       'https://ftkgzbkgktvfjxoynlcb.supabase.co',
@@ -156,18 +244,20 @@
     const message = document.getElementById('authMessage');
     const authForms = document.getElementById('authForms');
     const userInfo = document.getElementById('userInfo');
-    const userEmail = document.getElementById('userEmail');
+
+    let currentUser = null;
+    let currentUsername = '';
 
     document.getElementById('registerBtn').addEventListener('click', async () => {
       const email = emailInput.value.trim();
       const password = passwordInput.value;
 
       if (!email || password.length < 6) {
-        message.textContent = 'सही Email और कम से कम 6 अक्षर का पासवर्ड डालें।';
+        message.textContent = 'सही Email और कम से कम 6 अक्षर का Password डालें।';
         return;
       }
 
-      message.textContent = 'रजिस्ट्रेशन हो रहा है...';
+      message.textContent = 'Registration हो रहा है...';
 
       const { data, error } = await supabaseClient.auth.signUp({
         email,
@@ -177,10 +267,11 @@
       if (error) {
         message.textContent = 'समस्या: ' + error.message;
       } else if (data.session) {
-        message.textContent = 'रजिस्ट्रेशन सफल!';
-        showUser(data.session.user);
+        message.textContent = 'Registration सफल!';
+        await showUser(data.session.user);
       } else {
-        message.textContent = 'रजिस्ट्रेशन सफल! अपना Email खोलें और Verification लिंक पर क्लिक करें।';
+        message.textContent =
+          'Registration सफल! अपना Email खोलें और Verification लिंक पर क्लिक करें।';
       }
     });
 
@@ -204,7 +295,98 @@
         message.textContent = 'Login समस्या: ' + error.message;
       } else {
         message.textContent = 'Login सफल!';
-        showUser(data.user);
+        await showUser(data.user);
+      }
+    });
+
+    async function showUser(user) {
+      currentUser = user;
+      authForms.hidden = true;
+      userInfo.hidden = false;
+
+      document.getElementById('dashboardEmail').textContent =
+        'Email: ' + (user.email || '');
+
+      message.textContent = 'Dashboard तैयार हो रहा है...';
+
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('username')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (error) {
+        message.textContent = 'Profile लोड नहीं हुआ: ' + error.message;
+        return;
+      }
+
+      currentUsername = data?.username || '';
+
+      document.getElementById('dashboardUsername').textContent =
+        'Username: ' + (currentUsername || 'अभी सेट नहीं है');
+
+      document.getElementById('newUsername').value = currentUsername;
+
+      message.textContent = 'आपका Dashboard तैयार है।';
+    }
+
+    document.getElementById('saveUsernameBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+
+      const username = document.getElementById('newUsername').value.trim();
+
+      if (!username) {
+        message.textContent = 'कृपया Username लिखें।';
+        return;
+      }
+
+      message.textContent = 'Username सेव हो रहा है...';
+
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .update({ username: username })
+        .eq('user_id', currentUser.id)
+        .select('username')
+        .maybeSingle();
+
+      if (error) {
+        message.textContent = 'Username सेव नहीं हुआ: ' + error.message;
+        return;
+      }
+
+      if (!data) {
+        message.textContent =
+          'Profile रिकॉर्ड नहीं मिला। Database में Profile जाँचनी होगी।';
+        return;
+      }
+
+      currentUsername = data.username;
+
+      document.getElementById('dashboardUsername').textContent =
+        'Username: ' + currentUsername;
+
+      message.textContent = 'Username सफलतापूर्वक सेव हो गया!';
+    });
+
+    document.getElementById('changePasswordBtn').addEventListener('click', async () => {
+      const newPassword = document.getElementById('newPassword').value;
+
+      if (newPassword.length < 6) {
+        message.textContent = 'नया Password कम से कम 6 अक्षर का होना चाहिए।';
+        return;
+      }
+
+      message.textContent = 'Password बदल रहा है...';
+
+      const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) {
+        message.textContent = 'Password नहीं बदला: ' + error.message;
+      } else {
+        document.getElementById('newPassword').value = '';
+        message.textContent = 'Password सफलतापूर्वक बदल गया!';
       }
     });
 
@@ -219,56 +401,20 @@
       }
     });
 
-    async function showUser(user) {
-  authForms.hidden = true;
-  userInfo.hidden = false;
-
-  userEmail.textContent = user.email || '';
-
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('username')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  if (error) {
-    message.textContent = 'Profile लोड नहीं हुआ: ' + error.message;
-    return;
-  }
-
-  let username = data?.username;
-
-  if (!username) {
-    username = prompt('अपना Username बनाएँ:');
-
-    if (username && username.trim()) {
-      const { error: saveError } = await supabaseClient
-        .from('profiles')
-        .update({ username: username.trim() })
-        .eq('user_id', user.id);
-
-      if (saveError) {
-        message.textContent = 'Username सेव नहीं हुआ: ' + saveError.message;
-        return;
-      }
-    }
-  }
-
-  userEmail.textContent =
-    user.email + (username ? ' | Username: ' + username : '');
-}
-
     function showLoggedOut() {
+      currentUser = null;
+      currentUsername = '';
       authForms.hidden = false;
       userInfo.hidden = true;
-      userEmail.textContent = '';
+      document.getElementById('newUsername').value = '';
+      document.getElementById('newPassword').value = '';
     }
 
     async function checkLogin() {
       const { data } = await supabaseClient.auth.getSession();
 
       if (data.session) {
-        showUser(data.session.user);
+        await showUser(data.session.user);
       } else {
         showLoggedOut();
       }
@@ -284,5 +430,7 @@
 
     checkLogin();
   </script>
+
 </body>
-</html>
+  </html>
+  
